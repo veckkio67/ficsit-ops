@@ -25,7 +25,7 @@ lecture seule ; le mot de passe peut être mémorisé chiffré par DPAPI.
 ## Commandes
 
 ```bat
-cargo test                                   :: 8 tests (hors tests locaux ignorés)
+cargo test                                   :: 9 tests (hors tests locaux ignorés)
 cargo build --release                        :: binaire target\release\ficsit-ops.exe
 cargo run --release                          :: lancement (console masquée en release)
 cargo tauri build                            :: installateur NSIS (tauri-cli à installer)
@@ -146,6 +146,11 @@ Validé sur Satisfactory 1.2.6 : en-tête 14, version de sauvegarde 60.
   encodé base64. `server_forget` supprime le fichier. Rien en clair.
 - `server_discover` : parcours borné (600 dossiers, profondeur 7), lancé depuis
   le dossier personnel ou le dernier dossier mémorisé, plafonné à 120 s.
+- `server_auto` : connexion automatique au démarrage si un serveur et un jeton
+  sont mémorisés (mot de passe DPAPI, aucun 2FA demandé). Réutilise la session
+  ouverte, parcourt le dossier mémorisé (sinon le dossier personnel) et renvoie
+  la liste triée des `.sav`. Ne bloque pas le démarrage : le frontend l'appelle
+  après le premier rendu et ignore silencieusement les échecs.
 - `server_download` : écrit dans `SaveGames\server\` (dossier vu par
   `list_saves`), vérifie `sav::read_header` avant de garder le fichier et
   mémorise le dossier distant parent. Taille max 512 Mo.
@@ -161,6 +166,10 @@ Validé sur Satisfactory 1.2.6 : en-tête 14, version de sauvegarde 60.
 - Panneau « Partie » (`#gamepanel`) : sauvegarde détectée, tier, compteurs,
   usine, nœuds purs/normaux/impurs, puissance installée/estimée, sélecteur de
   sauvegarde, case « recettes débloquées seules », bouton rafraîchir.
+- `#autosrv` (vue route) : bannière de connexion automatique au serveur
+  (`server_auto`), affiche la sauvegarde distante la plus récente et un bouton
+  « TÉLÉCHARGER ET CHARGER » (`server_download` puis `load_save`, puis
+  `reloadCatalog()`). Masquée si aucun serveur n'est mémorisé ou en cas d'échec.
 - Panneau « RECETTES UTILISÉES » dans la vue schéma : un `<select>` par article
   ayant plusieurs recettes débloquées ; la valeur est une **clé de recette**
   (`Recipe_*_C`), envoyée dans `choices`.

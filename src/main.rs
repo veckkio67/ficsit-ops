@@ -327,6 +327,70 @@ async fn server_download(
     remote.download(&path).await
 }
 
+/// Connexion automatique au démarrage : réutilise le jeton DPAPI, sans mot de
+/// passe ni 2FA, puis liste les `.sav` du dossier mémorisé.
+#[tauri::command]
+async fn server_auto(state: State<'_, AppState>) -> Result<remote::AutoServer, remote::RemoteError> {
+    let mut guard = state.remote.lock().await;
+    if guard.is_none() {
+        let saved = remote::view();
+        if saved.host.trim().is_empty() {
+            return Ok(remote::AutoServer::disabled("aucun serveur mémorisé"));
+        }
+        let password = match remote::saved_password()? {
+            Some(p) => p,
+            None => {
+                return Ok(remote::AutoServer::disabled(
+                    "aucun jeton de connexion enregistré",
+                ))
+            }
+        };
+        let remote = remote::connect(
+            &saved.host,
+            saved.port,
+            &saved.user,
+            &password,
+            "",
+            saved.fingerprint.as_deref(),
+            false,
+        )
+        .await?;
+        *guard = Some(remote);
+    }
+    let remote = guard.as_ref().expect("session ouverte");
+
+    let saved = remote::view();
+    let dir = saved.remote_dir.filter(|d| !d.trim().is_empty());
+    let (entries, scanned_dirs, truncated, root) = match dir {
+        Some(d) => {
+            let scan = remote.discover(&d).await?;
+            (scan.entries, scan.scanned_dirs, scan.truncated, d)
+        }
+        None => {
+            let list = remote.list(&remote.home).await?;
+            (list, 1, false, remote.home.clone())
+        }
+    };
+    let mut entries: Vec<remote::RemoteEntry> = entries
+        .into_iter()
+        .filter(|e| !e.is_dir && e.name.to_lowercase().ends_with(".sav"))
+        .collect();
+    entries.sort_by(|a, b| b.modified.cmp(&a.modified).then_with(|| a.name.cmp(&b.name)));
+
+    Ok(remote::AutoServer {
+        connected: true,
+        host: remote.host.clone(),
+        port: remote.port,
+        user: remote.user.clone(),
+        fingerprint: remote.fingerprint.clone(),
+        remote_dir: root,
+        entries,
+        scanned_dirs,
+        truncated,
+        reason: None,
+    })
+}
+
 #[tauri::command]
 async fn server_disconnect(state: State<'_, AppState>) -> Result<(), String> {
     if let Some(mut remote) = state.remote.lock().await.take() {
@@ -378,6 +442,7 @@ fn main() {
             server_list,
             server_discover,
             server_download,
+            server_auto,
             server_disconnect,
             server_forget
         ])

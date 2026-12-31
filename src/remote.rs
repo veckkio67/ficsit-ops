@@ -109,6 +109,49 @@ pub struct Downloaded {
     pub session_name: String,
 }
 
+/// Résultat de la connexion automatique au démarrage.
+#[derive(Serialize, Clone, Debug)]
+#[serde(rename_all = "camelCase")]
+pub struct AutoServer {
+    pub connected: bool,
+    pub host: String,
+    pub port: u16,
+    pub user: String,
+    pub fingerprint: String,
+    pub remote_dir: String,
+    pub entries: Vec<RemoteEntry>,
+    pub scanned_dirs: usize,
+    pub truncated: bool,
+    /// Renseigné quand la connexion automatique n'est pas possible.
+    pub reason: Option<String>,
+}
+
+impl AutoServer {
+    pub fn disabled(reason: impl Into<String>) -> Self {
+        AutoServer {
+            connected: false,
+            host: String::new(),
+            port: 0,
+            user: String::new(),
+            fingerprint: String::new(),
+            remote_dir: String::new(),
+            entries: Vec::new(),
+            scanned_dirs: 0,
+            truncated: false,
+            reason: Some(reason.into()),
+        }
+    }
+}
+
+/// Sauvegarde `.sav` la plus récente d'une liste (hors dossiers).
+pub fn newest_sav(entries: &[RemoteEntry]) -> Option<RemoteEntry> {
+    entries
+        .iter()
+        .filter(|e| !e.is_dir && e.name.to_lowercase().ends_with(".sav"))
+        .max_by_key(|e| e.modified.unwrap_or(0))
+        .cloned()
+}
+
 // ------------------------------------------------------------ jeton (config)
 
 #[derive(Serialize, Deserialize, Default)]
@@ -680,6 +723,31 @@ mod tests {
         assert_ne!(enc, secret);
         let dec = dpapi(false, &enc).expect("dechiffrement");
         assert_eq!(dec, secret);
+    }
+
+    #[test]
+    fn newest_sav_picks_latest() {
+        let sav = |name: &str, modified: Option<i64>| RemoteEntry {
+            name: name.into(),
+            path: format!("/{name}"),
+            is_dir: false,
+            size: 1,
+            modified,
+        };
+        let entries = vec![
+            sav("a.sav", Some(10)),
+            sav("b.sav", Some(30)),
+            sav("notes.txt", Some(99)),
+            RemoteEntry {
+                name: "dossier.sav".into(),
+                path: "/dossier.sav".into(),
+                is_dir: true,
+                size: 0,
+                modified: Some(100),
+            },
+        ];
+        assert_eq!(newest_sav(&entries).unwrap().name, "b.sav");
+        assert!(newest_sav(&[]).is_none());
     }
 
     #[test]

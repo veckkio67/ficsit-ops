@@ -186,6 +186,10 @@ footer{border-top:1px solid var(--line);padding:18px 22px;font-family:var(--mono
 .gpbtn{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-size:10.5px;letter-spacing:.08em;padding:7px 12px;font-weight:600}
 .gpbtn:hover{border-color:var(--ac);color:var(--ac2)}
 .gpchk{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+.autosrv{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;background:var(--panel2);border:1px solid var(--ac);font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--mut)}
+.autosrv b{color:var(--ac2)}
+.autosrv .as-act{display:flex;gap:8px}
+.autosrv .gpbtn:disabled{opacity:.55;cursor:default}
 .gpchk input{accent-color:var(--ac)}
 .gpwarn{color:var(--red)}
 .altrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
@@ -269,6 +273,7 @@ footer{border-top:1px solid var(--line);padding:18px 22px;font-family:var(--mono
     <h2 class="vt">Feuille de route par palier</h2>
     <p class="vsub">Règle ton avancement avec le sélecteur de Tier : chaque tranche expose les déblocages clés, les chaînes à automatiser en priorité et leur coût machines / énergie pré-calculé. Clique sur <b>Ouvrir le schéma</b> pour résoudre la chaîne complète.</p>
     <div id="gamepanel"></div>
+    <div id="autosrv"></div>
     <div id="timeline"></div>
   </section>
 
@@ -837,6 +842,74 @@ function openServerModal() {
 }
 function closeServerModal() { $('#srvModal').classList.remove('on'); }
 
+/* ---------------- serveur : connexion automatique au demarrage ---------------- */
+let AUTOSRV = null;
+
+async function autoServer() {
+  try {
+    AUTOSRV = await invoke('server_auto');
+    renderAutoServer();
+  } catch (e) {
+    // Serveur injoignable : silencieux, le bouton SERVEUR reste disponible.
+    console.warn('serveur auto :', e);
+  }
+}
+
+function renderAutoServer() {
+  const el = $('#autosrv');
+  if (!el) return;
+  const r = AUTOSRV;
+  if (!r || !r.connected || !r.entries.length) { el.innerHTML = ''; return; }
+  const latest = r.entries.slice().sort((a, b) => (b.modified || 0) - (a.modified || 0))[0];
+  const when = latest.modified ? new Date(latest.modified * 1000).toLocaleString('fr-FR') : 'date inconnue';
+  const mo = (latest.size / 1048576).toFixed(2);
+  el.innerHTML = `<div class="autosrv">
+    <div><b>SERVEUR CONNECTÉ</b> · ${esc(r.user)}@${esc(r.host)}:${r.port} · ${r.entries.length} sauvegarde${r.entries.length > 1 ? 's' : ''}
+      <br>dernière : <b>${esc(latest.name)}</b> · ${mo} Mo · ${esc(when)}</div>
+    <div class="as-act">
+      <button class="gpbtn" id="asDl">TÉLÉCHARGER ET CHARGER</button>
+      <button class="gpbtn" id="asHide">MASQUER</button>
+    </div>
+  </div>`;
+  $('#asDl').onclick = () => autoFetch(latest.path);
+  $('#asHide').onclick = () => { el.innerHTML = ''; };
+}
+
+async function autoFetch(path) {
+  const btn = $('#asDl');
+  if (btn) { btn.disabled = true; btn.textContent = 'TÉLÉCHARGEMENT…'; }
+  try {
+    const d = await invoke('server_download', { path });
+    await invoke('load_save', { path: d.localPath });
+    await reloadCatalog();
+    toast(`Sauvegarde serveur chargée : ${d.saveName || d.fileName}`);
+    const el = $('#autosrv');
+    if (el) el.innerHTML = '';
+  } catch (e) {
+    toast('Échec du téléchargement : ' + e);
+    if (btn) { btn.disabled = false; btn.textContent = 'TÉLÉCHARGER ET CHARGER'; }
+  }
+}
+
+async function reloadCatalog() {
+  indexCatalog(await invoke('get_catalog'));
+  state.game = CAT.game || null;
+  state.filterUnlocked = !!state.game;
+  try { state.saves = await invoke('list_saves'); } catch (e) { /* garde */ }
+  state.tier = CAT.defaultTier;
+  state.lastItem = CAT.defaultTarget;
+  state.lastRate = CAT.defaultRate;
+  $('#qty').value = CAT.defaultRate;
+  renderTicks();
+  setTier(CAT.defaultTier);
+  renderSelect();
+  renderGamePanel();
+  renderRoute();
+  if (state.tab === 'db') renderDB();
+  state.current = await invoke('solve', solveArgs(CAT.defaultTarget, CAT.defaultRate));
+  render(state.current);
+}
+
 function renderServerForm(msg, ok) {
   const v = SRV.view || { host: '', port: 2225, user: '', remoteDir: null, fingerprint: null, hasToken: false };
   $('#srvBody').innerHTML = `
@@ -1047,16 +1120,20 @@ $('#srvClose').onclick = closeServerModal;
 $('#srvModal').addEventListener('click', e => { if (e.target.id === 'srvModal') closeServerModal(); });
 
 /* ---------------- demarrage ---------------- */
+function indexCatalog(cat) {
+  cat.itemMap = Object.fromEntries(cat.items.map(i => [i.key, i]));
+  cat.rawMap = Object.fromEntries(cat.raw.map(r => [r.key, r]));
+  cat.recipesByOut = {};
+  cat.recipes.forEach(r => (cat.recipesByOut[r.out] = cat.recipesByOut[r.out] || []).push(r));
+  const std = {};
+  cat.recipes.forEach(r => { if (!std[r.out] || (std[r.out].alt && !r.alt)) std[r.out] = r; });
+  byOut = std;
+  CAT = cat;
+}
+
 async function boot() {
   try {
-    CAT = await invoke('get_catalog');
-    CAT.itemMap = Object.fromEntries(CAT.items.map(i => [i.key, i]));
-    CAT.rawMap = Object.fromEntries(CAT.raw.map(r => [r.key, r]));
-    CAT.recipesByOut = {};
-    CAT.recipes.forEach(r => (CAT.recipesByOut[r.out] = CAT.recipesByOut[r.out] || []).push(r));
-    const std = {};
-    CAT.recipes.forEach(r => { if (!std[r.out] || (std[r.out].alt && !r.alt)) std[r.out] = r; });
-    byOut = std;
+    indexCatalog(await invoke('get_catalog'));
     state.game = CAT.game || null;
     state.filterUnlocked = !!state.game;
     try { state.saves = await invoke('list_saves'); } catch (e) { state.saves = []; }
@@ -1090,6 +1167,9 @@ async function boot() {
     state.booted = true;
     window.scrollTo(0, 0);
     $('#boot').classList.add('gone');
+
+    // Connexion silencieuse au serveur memorise (jeton DPAPI, sans 2FA).
+    autoServer();
   } catch (e) {
     $('#boot').textContent = 'ERREUR AU DÉMARRAGE : ' + e;
     console.error(e);

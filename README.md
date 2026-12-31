@@ -20,9 +20,11 @@ est une page HTML unique affichée dans une fenêtre native par Tauri.
 - **Base de recettes** : toutes les recettes de production issues des Docs,
   groupées par bâtiment, avec cadence de référence et état de déblocage.
 - **Serveur dédié** : le bouton **SERVEUR** ouvre une fenêtre de connexion SFTP
-  (mot de passe + code 2FA), explore les dossiers distants, cherche les `.sav`
-  et les télécharge dans la partie locale. Un **jeton de connexion** chiffré par
-  Windows (DPAPI) évite de ressaisir le mot de passe.
+  (mot de passe + code 2FA facultatif), explore les dossiers distants, cherche
+  les `.sav` et les télécharge dans la partie locale. Un **jeton de connexion**
+  chiffré par Windows (DPAPI) évite de ressaisir le mot de passe. Au démarrage,
+  l'app se connecte automatiquement si un jeton est mémorisé et propose la
+  sauvegarde distante la plus récente (bannière « TÉLÉCHARGER ET CHARGER »).
 
 ## Sources de données
 
@@ -72,6 +74,7 @@ Les commandes exposées au frontend :
 | `get_game_state` | état de partie courant |
 | `set_choices` | mémorise les recettes alternatives choisies |
 | `server_config` | paramètres du serveur mémorisés (sans le mot de passe) |
+| `server_auto` | connexion automatique au démarrage (jeton DPAPI) et liste des `.sav` |
 | `server_connect` | connexion SFTP (mot de passe + 2FA), empreinte de clé, liste |
 | `server_list` | contenu d'un dossier distant |
 | `server_discover` | recherche bornée des `.sav` sur le serveur |
@@ -106,8 +109,8 @@ cargo tauri build
 cargo test
 ```
 
-8 tests couvrent les données intégrées, le moteur, les dates et le module
-serveur (noms de fichiers, DPAPI, réponses 2FA). Cinq tests supplémentaires
+9 tests couvrent les données intégrées, le moteur, les dates et le module
+serveur (noms de fichiers, DPAPI, réponses 2FA, choix de la sauvegarde la plus récente). Cinq tests supplémentaires
 lisent l'installation locale (Docs + sauvegarde) ou un serveur distant :
 
 ```bat

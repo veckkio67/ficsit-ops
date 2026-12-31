@@ -39,6 +39,8 @@ window.__TAURI__ = {{ core: {{ invoke: async (cmd, args) => {{
     return p ? p.summary : {{ nMach: 0, power: 0, rawCount: 0 }};
   }}
   if (cmd === 'solve') return PREVIEW_SOLVE[args.out] || Object.values(PREVIEW_SOLVE)[0];
+  if (cmd === 'server_auto') return {{ connected: false, entries: [] }};
+  if (cmd === 'list_saves') return [];
   throw new Error('commande inconnue : ' + cmd);
 }} }} }};
 </script>
