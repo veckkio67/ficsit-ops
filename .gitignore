@@ -4,10 +4,14 @@
 /tools/preview/
 /tools/*.png
 
-# Sauvegardes de partie et jetons de connexion : jamais versionnes
+# Sauvegardes de partie, jetons et identifiants locaux : jamais versionnes
 *.sav
 server.json
 .env
+.env.*
+*.local
+*.local.env
+secrets/
 *.pem
 *.key
 __pycache__/
