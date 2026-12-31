@@ -203,7 +203,7 @@ Validé sur Satisfactory 1.2.6 : en-tête 14, version de sauvegarde 60.
 - `russh` est compilé avec le backend `ring` (pas d'OpenSSL, cmake ni NASM) ;
   features limitées à AES-CTR/CBC, SHA-1, RSA, ECDSA pour rester compatible
   avec les serveurs OpenSSH/Go.
-- La version est dupliquée dans `Cargo.toml` et `tauri.conf.json` (1.1.0).
+- La version est dupliquée dans `Cargo.toml` et `tauri.conf.json` (1.2.0).
 - Une seule fenêtre (`label: "main"`), permissions `core:default`, CSP nulle.
 - Limites assumées : pas de type de ressource par nœud (seulement pureté +
   position), stocks comptés en bâtiments, sur/sous-cadence non modélisée,
