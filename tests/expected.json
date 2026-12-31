@@ -1,0 +1,9209 @@
+[
+ {
+  "out": "ironIngot",
+  "rate": 7.5,
+  "nodes": {
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 7.5
+   }
+  ],
+  "raw": {
+   "ironOre": 7.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "ironIngot": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "copperIngot",
+  "rate": 7.5,
+  "nodes": {
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 7.5
+   }
+  ],
+  "raw": {
+   "copperOre": 7.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "copperIngot": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "cateriumIngot",
+  "rate": 7.5,
+  "nodes": {
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.5,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 22.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 22.5
+   }
+  ],
+  "raw": {
+   "caterium": 22.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "cateriumIngot": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 7,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "ironPlate",
+  "rate": 7.5,
+  "nodes": {
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 11.25,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 11.25
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 11.25
+   }
+  ],
+  "raw": {
+   "ironOre": 11.25
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "ironPlate": 7.5,
+   "ironIngot": 11.25
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "ironRod",
+  "rate": 7.5,
+  "nodes": {
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.5,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 7.5
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 7.5
+   }
+  ],
+  "raw": {
+   "ironOre": 7.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "ironRod": 7.5,
+   "ironIngot": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "screw",
+  "rate": 7.5,
+  "nodes": {
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.1875,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.125,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.0625,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 1.875,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 1.875
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 1.875
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 1.875
+   }
+  ],
+  "raw": {
+   "ironOre": 1.875
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "screw": 7.5,
+   "ironRod": 1.875,
+   "ironIngot": 1.875
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 2,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 17,
+   "locked": 0,
+   "nMach": 3
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 2,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 17,
+   "locked": 0,
+   "nMach": 3
+  }
+ },
+ {
+  "out": "wire",
+  "rate": 7.5,
+  "nodes": {
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.125,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 3.75,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 3.75
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 3.75
+   }
+  ],
+  "raw": {
+   "copperOre": 3.75
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "wire": 7.5,
+   "copperIngot": 3.75
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "cable",
+  "rate": 7.5,
+  "nodes": {
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.3,
+    "machine": "Constructeur"
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.75,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 11.25,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 11.25
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 11.25
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 22.5
+   }
+  ],
+  "raw": {
+   "copperOre": 11.25
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "cable": 7.5,
+   "wire": 22.5,
+   "copperIngot": 11.25
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 2,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 17,
+   "locked": 0,
+   "nMach": 3
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 2,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 17,
+   "locked": 0,
+   "nMach": 3
+  }
+ },
+ {
+  "out": "concrete",
+  "rate": 7.5,
+  "nodes": {
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.5,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 22.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 22.5
+   }
+  ],
+  "raw": {
+   "limestone": 22.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "concrete": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1
+   },
+   "rawMachines": {
+    "limestone": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1
+   },
+   "rawMachines": {
+    "limestone": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 9,
+   "locked": 0,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "copperSheet",
+  "rate": 7.5,
+  "nodes": {
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.75,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.5,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 15.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 15.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 15.0
+   }
+  ],
+  "raw": {
+   "copperOre": 15.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "copperSheet": 7.5,
+   "copperIngot": 15.0
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "steelBeam",
+  "rate": 7.5,
+  "nodes": {
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.875,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.5,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 112.5,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 112.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 112.5
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 112.5
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 112.5
+   }
+  ],
+  "raw": {
+   "ironOre": 112.5,
+   "coal": 112.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "steelBeam": 7.5,
+   "steelIngot": 112.5
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 2,
+    "Forge": 3
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 76,
+   "locked": 0,
+   "nMach": 5
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 2,
+    "Forge": 3
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 76,
+   "locked": 0,
+   "nMach": 5
+  }
+ },
+ {
+  "out": "steelPipe",
+  "rate": 7.5,
+  "nodes": {
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.5,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 22.5,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 22.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 22.5
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 22.5
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 22.5
+   }
+  ],
+  "raw": {
+   "ironOre": 22.5,
+   "coal": 22.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "steelPipe": 7.5,
+   "steelIngot": 22.5
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Forge": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 30,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Forge": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 30,
+   "locked": 0,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "quickwire",
+  "rate": 7.5,
+  "nodes": {
+   "quickwire": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.15,
+    "machine": "Constructeur"
+   },
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.125,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 5.625,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 5.625
+   },
+   {
+    "src": "cateriumIngot",
+    "dst": "quickwire",
+    "rate": 1.875
+   }
+  ],
+  "raw": {
+   "caterium": 5.625
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "quickwire": 7.5,
+   "cateriumIngot": 1.875
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 7,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "steelIngot",
+  "rate": 7.5,
+  "nodes": {
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.16666666666666666,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 7.5
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 7.5
+   }
+  ],
+  "raw": {
+   "ironOre": 7.5,
+   "coal": 7.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "steelIngot": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Forge": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 26,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Forge": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 26,
+   "locked": 0,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "aluminumIngot",
+  "rate": 7.5,
+  "nodes": {
+   "aluminumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.125,
+    "machine": "Forge"
+   },
+   "aluminumScrap": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.03125,
+    "machine": "Raffinerie"
+   },
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.052083333333333336,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 6.25,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 9.375,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 3.75,
+    "count": null,
+    "machine": null
+   },
+   "silica": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.025,
+    "machine": "Raffinerie"
+   },
+   "rawQuartz": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 3.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 6.25
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 9.375
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "aluminumScrap",
+    "rate": 7.5
+   },
+   {
+    "src": "coal",
+    "dst": "aluminumScrap",
+    "rate": 3.75
+   },
+   {
+    "src": "aluminumScrap",
+    "dst": "aluminumIngot",
+    "rate": 11.25
+   },
+   {
+    "src": "rawQuartz",
+    "dst": "silica",
+    "rate": 3.0
+   },
+   {
+    "src": "silica",
+    "dst": "aluminumIngot",
+    "rate": 3.75
+   }
+  ],
+  "raw": {
+   "bauxite": 6.25,
+   "water": 9.375,
+   "coal": 3.75,
+   "rawQuartz": 3.0
+  },
+  "byp": {
+   "silica": 2.0833333333333335
+  },
+  "ext": {},
+  "need": {
+   "aluminumIngot": 7.5,
+   "aluminumScrap": 11.25,
+   "aluminaSolution": 7.5,
+   "silica": 3.75
+  },
+  "totals99": {
+   "machines": {
+    "Forge": 1,
+    "Raffinerie": 3
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 141,
+   "locked": 0,
+   "nMach": 4
+  },
+  "totals4": {
+   "machines": {
+    "Forge": 1,
+    "Raffinerie": 3
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 141,
+   "locked": 7,
+   "nMach": 4
+  }
+ },
+ {
+  "out": "RIP",
+  "rate": 7.5,
+  "nodes": {
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.25,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 90.0,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.25,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 90.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 67.5
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 45.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 22.5
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 22.5
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 90.0
+   }
+  ],
+  "raw": {
+   "ironOre": 90.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "RIP": 7.5,
+   "ironPlate": 45.0,
+   "ironIngot": 90.0,
+   "screw": 90.0,
+   "ironRod": 22.5
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 8,
+    "Fonderie": 3
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 84,
+   "locked": 0,
+   "nMach": 13
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 8,
+    "Fonderie": 3
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 84,
+   "locked": 0,
+   "nMach": 13
+  }
+ },
+ {
+  "out": "rotor",
+  "rate": 7.5,
+  "nodes": {
+   "rotor": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Assembleur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 3.125,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 1.5625,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 46.875,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.9375,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 46.875
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 46.875
+   },
+   {
+    "src": "ironRod",
+    "dst": "rotor",
+    "rate": 37.5
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 9.375
+   },
+   {
+    "src": "screw",
+    "dst": "rotor",
+    "rate": 37.5
+   }
+  ],
+  "raw": {
+   "ironOre": 46.875
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "rotor": 7.5,
+   "ironRod": 46.875,
+   "ironIngot": 46.875,
+   "screw": 37.5
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 5,
+    "Fonderie": 2
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 63,
+   "locked": 0,
+   "nMach": 9
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 5,
+    "Fonderie": 2
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 63,
+   "locked": 0,
+   "nMach": 9
+  }
+ },
+ {
+  "out": "stator",
+  "rate": 7.5,
+  "nodes": {
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.25,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 135.0,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 135.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.75,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 11.25,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 135.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 135.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 135.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 45.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 11.25
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 11.25
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 22.5
+   }
+  ],
+  "raw": {
+   "ironOre": 135.0,
+   "coal": 135.0,
+   "copperOre": 11.25
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "stator": 7.5,
+   "steelPipe": 45.0,
+   "steelIngot": 135.0,
+   "wire": 22.5,
+   "copperIngot": 11.25
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 4,
+    "Forge": 3,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 133,
+   "locked": 0,
+   "nMach": 10
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 4,
+    "Forge": 3,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 133,
+   "locked": 0,
+   "nMach": 10
+  }
+ },
+ {
+  "out": "motor",
+  "rate": 7.5,
+  "nodes": {
+   "motor": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Assembleur"
+   },
+   "rotor": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 6.25,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 3.125,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 363.75,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.875,
+    "machine": "Constructeur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.5,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 270.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.75,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 22.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 93.75
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 93.75
+   },
+   {
+    "src": "ironRod",
+    "dst": "rotor",
+    "rate": 75.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 18.75
+   },
+   {
+    "src": "screw",
+    "dst": "rotor",
+    "rate": 75.0
+   },
+   {
+    "src": "rotor",
+    "dst": "motor",
+    "rate": 15.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 270.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 270.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 270.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 90.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 22.5
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 22.5
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 45.0
+   },
+   {
+    "src": "stator",
+    "dst": "motor",
+    "rate": 15.0
+   }
+  ],
+  "raw": {
+   "ironOre": 363.75,
+   "coal": 270.0,
+   "copperOre": 22.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "motor": 7.5,
+   "rotor": 15.0,
+   "ironRod": 93.75,
+   "ironIngot": 93.75,
+   "screw": 75.0,
+   "stator": 15.0,
+   "steelPipe": 90.0,
+   "steelIngot": 270.0,
+   "wire": 45.0,
+   "copperIngot": 22.5
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 7,
+    "Constructeur": 16,
+    "Fonderie": 5,
+    "Forge": 6
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 7,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 350,
+   "locked": 0,
+   "nMach": 34
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 7,
+    "Constructeur": 16,
+    "Fonderie": 5,
+    "Forge": 6
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 7,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 350,
+   "locked": 0,
+   "nMach": 34
+  }
+ },
+ {
+  "out": "modularFrame",
+  "rate": 7.5,
+  "nodes": {
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 3.75,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 4.5,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 6.75,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 12.0,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 360.0,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 6.75,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 10.5,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 360.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 202.5
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 135.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 157.5
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 67.5
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 270.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 22.5
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 90.0
+   }
+  ],
+  "raw": {
+   "ironOre": 360.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "modularFrame": 7.5,
+   "RIP": 22.5,
+   "ironPlate": 135.0,
+   "ironIngot": 360.0,
+   "screw": 270.0,
+   "ironRod": 157.5
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 9,
+    "Constructeur": 25,
+    "Fonderie": 12
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 6,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 313,
+   "locked": 0,
+   "nMach": 46
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 9,
+    "Constructeur": 25,
+    "Fonderie": 12
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 6,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 313,
+   "locked": 0,
+   "nMach": 46
+  }
+ },
+ {
+  "out": "EIB",
+  "rate": 7.5,
+  "nodes": {
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.875,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 11.25,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 15.0,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 675.0,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 675.0,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 15.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 675.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 675.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 675.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 675.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 45.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 675.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 225.0
+   }
+  ],
+  "raw": {
+   "ironOre": 675.0,
+   "coal": 675.0,
+   "limestone": 675.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "EIB": 7.5,
+   "steelBeam": 45.0,
+   "steelIngot": 675.0,
+   "concrete": 225.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 27,
+    "Forge": 15
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 12,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 12,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 12,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 558,
+   "locked": 0,
+   "nMach": 44
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 2,
+    "Constructeur": 27,
+    "Forge": 15
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 12,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 12,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 12,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 558,
+   "locked": 0,
+   "nMach": 44
+  }
+ },
+ {
+  "out": "HMF",
+  "rate": 7.5,
+  "nodes": {
+   "HMF": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 30.0,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 36.0,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 54.0,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 111.0,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 10755.0,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 99.0,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 114.0,
+    "machine": "Constructeur"
+   },
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 18.75,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 112.5,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 165.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 7425.0,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 150.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 6750.0,
+    "count": null,
+    "machine": null
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 11.25,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 3330.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 1620.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 1080.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 1710.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 990.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 2160.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 180.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 720.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "HMF",
+    "rate": 60.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 7425.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 7425.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 6750.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 450.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 6750.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 2250.0
+   },
+   {
+    "src": "EIB",
+    "dst": "HMF",
+    "rate": 75.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 675.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "HMF",
+    "rate": 225.0
+   },
+   {
+    "src": "screw",
+    "dst": "HMF",
+    "rate": 1800.0
+   }
+  ],
+  "raw": {
+   "ironOre": 10755.0,
+   "coal": 7425.0,
+   "limestone": 6750.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "HMF": 7.5,
+   "modularFrame": 60.0,
+   "RIP": 180.0,
+   "ironPlate": 1080.0,
+   "ironIngot": 3330.0,
+   "screw": 3960.0,
+   "ironRod": 1710.0,
+   "EIB": 75.0,
+   "steelBeam": 450.0,
+   "steelIngot": 7425.0,
+   "concrete": 2250.0,
+   "steelPipe": 225.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 93,
+    "Constructeur": 542,
+    "Fonderie": 111,
+    "Forge": 165
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 180,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 124,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 113,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 8732,
+   "locked": 0,
+   "nMach": 911
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 93,
+    "Constructeur": 542,
+    "Fonderie": 111,
+    "Forge": 165
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 180,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 124,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 113,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 8732,
+   "locked": 0,
+   "nMach": 911
+  }
+ },
+ {
+  "out": "circuitBoard",
+  "rate": 7.5,
+  "nodes": {
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.0,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 60.0,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.75,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 22.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 60.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 60.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 30.0
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 22.5
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 15.0
+   }
+  ],
+  "raw": {
+   "copperOre": 60.0,
+   "crudeOil": 22.5
+  },
+  "byp": {
+   "HOR": 7.5
+  },
+  "ext": {},
+  "need": {
+   "circuitBoard": 7.5,
+   "copperSheet": 30.0,
+   "copperIngot": 60.0,
+   "plastic": 15.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 1,
+    "Constructeur": 3,
+    "Fonderie": 2,
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 110,
+   "locked": 0,
+   "nMach": 7
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 1,
+    "Constructeur": 3,
+    "Fonderie": 2,
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 110,
+   "locked": 5,
+   "nMach": 7
+  }
+ },
+ {
+  "out": "aiLimiter",
+  "rate": 7.5,
+  "nodes": {
+   "aiLimiter": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 30.0,
+    "count": null,
+    "machine": null
+   },
+   "quickwire": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   },
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.25,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 56.25,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 30.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 30.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "aiLimiter",
+    "rate": 15.0
+   },
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 56.25
+   },
+   {
+    "src": "cateriumIngot",
+    "dst": "quickwire",
+    "rate": 18.75
+   },
+   {
+    "src": "quickwire",
+    "dst": "aiLimiter",
+    "rate": 75.0
+   }
+  ],
+  "raw": {
+   "copperOre": 30.0,
+   "caterium": 56.25
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "aiLimiter": 7.5,
+   "copperSheet": 15.0,
+   "copperIngot": 30.0,
+   "quickwire": 75.0,
+   "cateriumIngot": 18.75
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 3,
+    "Constructeur": 4,
+    "Fonderie": 3
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 83,
+   "locked": 0,
+   "nMach": 10
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 3,
+    "Constructeur": 4,
+    "Fonderie": 3
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 83,
+   "locked": 7,
+   "nMach": 10
+  }
+ },
+ {
+  "out": "smartPlating",
+  "rate": 7.5,
+  "nodes": {
+   "smartPlating": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 3.75,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.5,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 9.125,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 273.75,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 6.375,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 9.25,
+    "machine": "Constructeur"
+   },
+   "rotor": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 273.75
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 135.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 90.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 138.75
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 63.75
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 180.0
+   },
+   {
+    "src": "RIP",
+    "dst": "smartPlating",
+    "rate": 15.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "rotor",
+    "rate": 75.0
+   },
+   {
+    "src": "screw",
+    "dst": "rotor",
+    "rate": 75.0
+   },
+   {
+    "src": "rotor",
+    "dst": "smartPlating",
+    "rate": 15.0
+   }
+  ],
+  "raw": {
+   "ironOre": 273.75
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "smartPlating": 7.5,
+   "RIP": 15.0,
+   "ironPlate": 90.0,
+   "ironIngot": 273.75,
+   "screw": 255.0,
+   "ironRod": 138.75,
+   "rotor": 15.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 10,
+    "Constructeur": 22,
+    "Fonderie": 10
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 303,
+   "locked": 0,
+   "nMach": 42
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 10,
+    "Constructeur": 22,
+    "Fonderie": 10
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 303,
+   "locked": 0,
+   "nMach": 42
+  }
+ },
+ {
+  "out": "versatileFramework",
+  "rate": 7.5,
+  "nodes": {
+   "versatileFramework": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 3.75,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.875,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.25,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 3.375,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 6.375,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 191.25,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 4.5,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 191.25
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 101.25
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 67.5
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 90.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 45.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 135.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 11.25
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 45.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "versatileFramework",
+    "rate": 3.75
+   },
+   {
+    "src": "screw",
+    "dst": "versatileFramework",
+    "rate": 45.0
+   }
+  ],
+  "raw": {
+   "ironOre": 191.25
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "versatileFramework": 7.5,
+   "modularFrame": 3.75,
+   "RIP": 11.25,
+   "ironPlate": 67.5,
+   "ironIngot": 191.25,
+   "screw": 180.0,
+   "ironRod": 90.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 9,
+    "Constructeur": 15,
+    "Fonderie": 7
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 243,
+   "locked": 0,
+   "nMach": 31
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 9,
+    "Constructeur": 15,
+    "Fonderie": 7
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 243,
+   "locked": 0,
+   "nMach": 31
+  }
+ },
+ {
+  "out": "automatedWiring",
+  "rate": 7.5,
+  "nodes": {
+   "automatedWiring": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 3.75,
+    "machine": "Assembleur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.25,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 135.0,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 135.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 15.75,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 7.875,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 236.25,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 135.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 135.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 135.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 45.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 236.25
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 236.25
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 22.5
+   },
+   {
+    "src": "stator",
+    "dst": "automatedWiring",
+    "rate": 7.5
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 450.0
+   },
+   {
+    "src": "cable",
+    "dst": "automatedWiring",
+    "rate": 150.0
+   }
+  ],
+  "raw": {
+   "ironOre": 135.0,
+   "coal": 135.0,
+   "copperOre": 236.25
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "automatedWiring": 7.5,
+   "stator": 7.5,
+   "steelPipe": 45.0,
+   "steelIngot": 135.0,
+   "wire": 472.5,
+   "copperIngot": 236.25,
+   "cable": 150.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 6,
+    "Constructeur": 25,
+    "Forge": 3,
+    "Fonderie": 8
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 320,
+   "locked": 0,
+   "nMach": 42
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 6,
+    "Constructeur": 25,
+    "Forge": 3,
+    "Fonderie": 8
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 3,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 320,
+   "locked": 5,
+   "nMach": 42
+  }
+ },
+ {
+  "out": "plastic",
+  "rate": 7.5,
+  "nodes": {
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 11.25,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 11.25
+   }
+  ],
+  "raw": {
+   "crudeOil": 11.25
+  },
+  "byp": {
+   "HOR": 3.75
+  },
+  "ext": {},
+  "need": {
+   "plastic": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 70,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 70,
+   "locked": 5,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "rubber",
+  "rate": 7.5,
+  "nodes": {
+   "rubber": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.375,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 11.25,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "crudeOil",
+    "dst": "rubber",
+    "rate": 11.25
+   }
+  ],
+  "raw": {
+   "crudeOil": 11.25
+  },
+  "byp": {
+   "HOR": 7.5
+  },
+  "ext": {},
+  "need": {
+   "rubber": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 70,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 70,
+   "locked": 5,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "fuel",
+  "rate": 7.5,
+  "nodes": {
+   "fuel": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.1875,
+    "machine": "Raffinerie"
+   },
+   "HOR": {
+    "raw": false,
+    "ext": true,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "HOR",
+    "dst": "fuel",
+    "rate": 7.5
+   }
+  ],
+  "raw": {},
+  "byp": {},
+  "ext": {
+   "HOR": 7.5
+  },
+  "need": {
+   "fuel": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {},
+   "power": 30,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {},
+   "power": 30,
+   "locked": 5,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "petroleumCoke",
+  "rate": 7.5,
+  "nodes": {
+   "petroleumCoke": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.125,
+    "machine": "Raffinerie"
+   },
+   "HOR": {
+    "raw": false,
+    "ext": true,
+    "d": 1,
+    "rate": 5.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "HOR",
+    "dst": "petroleumCoke",
+    "rate": 5.0
+   }
+  ],
+  "raw": {},
+  "byp": {},
+  "ext": {
+   "HOR": 5.0
+  },
+  "need": {
+   "petroleumCoke": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {},
+   "power": 30,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {},
+   "power": 30,
+   "locked": 5,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "aluminaSolution",
+  "rate": 7.5,
+  "nodes": {
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.052083333333333336,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 6.25,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 9.375,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 6.25
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 9.375
+   }
+  ],
+  "raw": {
+   "bauxite": 6.25,
+   "water": 9.375
+  },
+  "byp": {
+   "silica": 2.0833333333333335
+  },
+  "ext": {},
+  "need": {
+   "aluminaSolution": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    }
+   },
+   "power": 55,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    }
+   },
+   "power": 55,
+   "locked": 7,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "aluminumScrap",
+  "rate": 7.5,
+  "nodes": {
+   "aluminumScrap": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.020833333333333332,
+    "machine": "Raffinerie"
+   },
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.034722222222222224,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 4.166666666666667,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 6.25,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 2.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 4.166666666666667
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 6.25
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "aluminumScrap",
+    "rate": 5.0
+   },
+   {
+    "src": "coal",
+    "dst": "aluminumScrap",
+    "rate": 2.5
+   }
+  ],
+  "raw": {
+   "bauxite": 4.166666666666667,
+   "water": 6.25,
+   "coal": 2.5
+  },
+  "byp": {
+   "silica": 1.3888888888888888
+  },
+  "ext": {},
+  "need": {
+   "aluminumScrap": 7.5,
+   "aluminaSolution": 5.0
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 2
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 90,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 2
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 90,
+   "locked": 7,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "silica",
+  "rate": 7.5,
+  "nodes": {
+   "silica": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.05,
+    "machine": "Raffinerie"
+   },
+   "rawQuartz": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 6.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "rawQuartz",
+    "dst": "silica",
+    "rate": 6.0
+   }
+  ],
+  "raw": {
+   "rawQuartz": 6.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "silica": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 35,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 35,
+   "locked": 7,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "sulfuricAcid",
+  "rate": 7.5,
+  "nodes": {
+   "sulfuricAcid": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.15,
+    "machine": "Raffinerie"
+   },
+   "sulfur": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "sulfur",
+    "dst": "sulfuricAcid",
+    "rate": 7.5
+   },
+   {
+    "src": "water",
+    "dst": "sulfuricAcid",
+    "rate": 7.5
+   }
+  ],
+  "raw": {
+   "sulfur": 7.5,
+   "water": 7.5
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "sulfuricAcid": 7.5
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "sulfur": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    }
+   },
+   "power": 55,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "sulfur": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    }
+   },
+   "power": 55,
+   "locked": 7,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "computer",
+  "rate": 7.5,
+  "nodes": {
+   "computer": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 2.727272727272727,
+    "machine": "Fabricant"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 7.272727272727272,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 21.818181818181817,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 16.999999999999996,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 509.99999999999994,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 9.0,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 270.0,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.9636363636363634,
+    "machine": "Constructeur"
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.909090909090908,
+    "machine": "Constructeur"
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.5454545454545454,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.3636363636363638,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 1.1818181818181819,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 35.45454545454545,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 509.9999999999999
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 436.3636363636363
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 218.18181818181816
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 270.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 109.09090909090908
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "computer",
+    "rate": 54.54545454545454
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 73.63636363636363
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 147.27272727272725
+   },
+   {
+    "src": "cable",
+    "dst": "computer",
+    "rate": 49.090909090909086
+   },
+   {
+    "src": "plastic",
+    "dst": "computer",
+    "rate": 70.9090909090909
+   },
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 35.45454545454545
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 35.45454545454545
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 35.45454545454545
+   },
+   {
+    "src": "screw",
+    "dst": "computer",
+    "rate": 141.8181818181818
+   }
+  ],
+  "raw": {
+   "copperOre": 509.99999999999994,
+   "crudeOil": 270.0,
+   "ironOre": 35.45454545454545
+  },
+  "byp": {
+   "HOR": 90.0
+  },
+  "ext": {},
+  "need": {
+   "computer": 7.5,
+   "circuitBoard": 54.54545454545454,
+   "copperSheet": 218.18181818181816,
+   "copperIngot": 509.99999999999994,
+   "plastic": 180.0,
+   "cable": 49.090909090909086,
+   "wire": 147.27272727272725,
+   "screw": 141.8181818181818,
+   "ironRod": 35.45454545454545,
+   "ironIngot": 35.45454545454545
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 3,
+    "Assembleur": 8,
+    "Constructeur": 36,
+    "Fonderie": 19,
+    "Raffinerie": 9
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 9,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 3,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 945,
+   "locked": 0,
+   "nMach": 75
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 3,
+    "Assembleur": 8,
+    "Constructeur": 36,
+    "Fonderie": 19,
+    "Raffinerie": 9
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 9,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 3,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 945,
+   "locked": 6,
+   "nMach": 75
+  }
+ },
+ {
+  "out": "supercomputer",
+  "rate": 7.5,
+  "nodes": {
+   "supercomputer": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 2.0,
+    "machine": "Fabricant"
+   },
+   "computer": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 10.909090909090908,
+    "machine": "Fabricant"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 29.090909090909086,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 90.27272727272727,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 70.0,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 2100.0,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 36.0,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 1080.0,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 7.854545454545454,
+    "machine": "Constructeur"
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 19.636363636363633,
+    "machine": "Constructeur"
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 212.1818181818182,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 237.45454545454547,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 6,
+    "rate": null,
+    "count": 226.72727272727272,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 7,
+    "rate": 21651.818181818184,
+    "count": null,
+    "machine": null
+   },
+   "aiLimiter": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Assembleur"
+   },
+   "quickwire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Constructeur"
+   },
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 2.5,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 112.5,
+    "count": null,
+    "machine": null
+   },
+   "HMF": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 15.0,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 60.0,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 72.0,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 108.0,
+    "machine": "Constructeur"
+   },
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 37.5,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 225.0,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 330.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 14850.0,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 300.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 13500.0,
+    "count": null,
+    "machine": null
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 22.5,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 2100.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 1805.4545454545453
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 872.7272727272726
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 1080.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 436.3636363636363
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "computer",
+    "rate": 218.18181818181816
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 294.5454545454545
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 589.090909090909
+   },
+   {
+    "src": "cable",
+    "dst": "computer",
+    "rate": 196.36363636363635
+   },
+   {
+    "src": "plastic",
+    "dst": "computer",
+    "rate": 283.6363636363636
+   },
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 6801.818181818182
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 3561.818181818182
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 2121.818181818182
+   },
+   {
+    "src": "screw",
+    "dst": "computer",
+    "rate": 567.2727272727273
+   },
+   {
+    "src": "computer",
+    "dst": "supercomputer",
+    "rate": 30.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "aiLimiter",
+    "rate": 30.0
+   },
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 112.5
+   },
+   {
+    "src": "cateriumIngot",
+    "dst": "quickwire",
+    "rate": 37.5
+   },
+   {
+    "src": "quickwire",
+    "dst": "aiLimiter",
+    "rate": 150.0
+   },
+   {
+    "src": "aiLimiter",
+    "dst": "supercomputer",
+    "rate": 15.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 3240.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 2160.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 4320.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 360.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 1440.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "HMF",
+    "rate": 120.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 14850.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 14850.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 13500.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 900.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 13500.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 4500.0
+   },
+   {
+    "src": "EIB",
+    "dst": "HMF",
+    "rate": 150.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 1350.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "HMF",
+    "rate": 450.0
+   },
+   {
+    "src": "screw",
+    "dst": "HMF",
+    "rate": 3600.0
+   },
+   {
+    "src": "HMF",
+    "dst": "supercomputer",
+    "rate": 15.0
+   }
+  ],
+  "raw": {
+   "copperOre": 2100.0,
+   "crudeOil": 1080.0,
+   "ironOre": 21651.818181818184,
+   "caterium": 112.5,
+   "coal": 14850.0,
+   "limestone": 13500.0
+  },
+  "byp": {
+   "HOR": 360.0
+  },
+  "ext": {},
+  "need": {
+   "supercomputer": 7.5,
+   "computer": 30.0,
+   "circuitBoard": 218.18181818181816,
+   "copperSheet": 902.7272727272726,
+   "copperIngot": 2100.0,
+   "plastic": 720.0,
+   "cable": 196.36363636363635,
+   "wire": 589.090909090909,
+   "screw": 8487.272727272728,
+   "ironRod": 3561.818181818182,
+   "ironIngot": 6801.818181818182,
+   "aiLimiter": 15.0,
+   "quickwire": 150.0,
+   "cateriumIngot": 37.5,
+   "HMF": 15.0,
+   "modularFrame": 120.0,
+   "RIP": 360.0,
+   "ironPlate": 2160.0,
+   "EIB": 150.0,
+   "steelBeam": 900.0,
+   "steelIngot": 14850.0,
+   "concrete": 4500.0,
+   "steelPipe": 450.0
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 13,
+    "Assembleur": 221,
+    "Constructeur": 1229,
+    "Fonderie": 300,
+    "Raffinerie": 36,
+    "Forge": 330
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 35,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 9,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 361,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 248,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 225,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 21221,
+   "locked": 0,
+   "nMach": 2129
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 13,
+    "Assembleur": 221,
+    "Constructeur": 1229,
+    "Fonderie": 300,
+    "Raffinerie": 36,
+    "Forge": 330
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 35,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 9,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 361,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 248,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 225,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 21221,
+   "locked": 7,
+   "nMach": 2129
+  }
+ },
+ {
+  "out": "battery",
+  "rate": 7.5,
+  "nodes": {
+   "battery": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Fabricant"
+   },
+   "sulfuricAcid": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.05,
+    "machine": "Raffinerie"
+   },
+   "sulfur": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 52.5,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 122.8125,
+    "count": null,
+    "machine": null
+   },
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.390625,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 46.87500000000001,
+    "count": null,
+    "machine": null
+   },
+   "aluminumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.3125,
+    "machine": "Forge"
+   },
+   "aluminumScrap": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.078125,
+    "machine": "Raffinerie"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 9.375,
+    "count": null,
+    "machine": null
+   },
+   "silica": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.0625,
+    "machine": "Raffinerie"
+   },
+   "rawQuartz": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 7.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "sulfur",
+    "dst": "sulfuricAcid",
+    "rate": 52.5
+   },
+   {
+    "src": "water",
+    "dst": "sulfuricAcid",
+    "rate": 52.5
+   },
+   {
+    "src": "sulfuricAcid",
+    "dst": "battery",
+    "rate": 52.5
+   },
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 46.875
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 70.3125
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "battery",
+    "rate": 37.5
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "aluminumScrap",
+    "rate": 18.75
+   },
+   {
+    "src": "coal",
+    "dst": "aluminumScrap",
+    "rate": 9.375
+   },
+   {
+    "src": "aluminumScrap",
+    "dst": "aluminumIngot",
+    "rate": 28.125
+   },
+   {
+    "src": "rawQuartz",
+    "dst": "silica",
+    "rate": 7.5
+   },
+   {
+    "src": "silica",
+    "dst": "aluminumIngot",
+    "rate": 9.375
+   },
+   {
+    "src": "aluminumIngot",
+    "dst": "battery",
+    "rate": 18.75
+   }
+  ],
+  "raw": {
+   "sulfur": 52.5,
+   "water": 122.8125,
+   "bauxite": 46.87500000000001,
+   "coal": 9.375,
+   "rawQuartz": 7.5
+  },
+  "byp": {
+   "silica": 15.625000000000002
+  },
+  "ext": {},
+  "need": {
+   "battery": 7.5,
+   "sulfuricAcid": 52.5,
+   "aluminaSolution": 56.25,
+   "aluminumIngot": 18.75,
+   "aluminumScrap": 28.125,
+   "silica": 9.375
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 1,
+    "Raffinerie": 5,
+    "Forge": 1
+   },
+   "rawMachines": {
+    "sulfur": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 2,
+     "m": "Extracteur d'eau"
+    },
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 281,
+   "locked": 0,
+   "nMach": 7
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 1,
+    "Raffinerie": 5,
+    "Forge": 1
+   },
+   "rawMachines": {
+    "sulfur": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 2,
+     "m": "Extracteur d'eau"
+    },
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 281,
+   "locked": 7,
+   "nMach": 7
+  }
+ },
+ {
+  "out": "modularEngine",
+  "rate": 7.5,
+  "nodes": {
+   "modularEngine": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Fabricant"
+   },
+   "motor": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.0,
+    "machine": "Assembleur"
+   },
+   "rotor": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 28.5,
+    "machine": "Assembleur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 59.375,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 29.6875,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 1430.625,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 17.8125,
+    "machine": "Constructeur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 9.0,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 12.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 540.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 45.0,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.75,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 112.5,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 890.625
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 890.625
+   },
+   {
+    "src": "ironRod",
+    "dst": "rotor",
+    "rate": 712.5
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 178.125
+   },
+   {
+    "src": "screw",
+    "dst": "rotor",
+    "rate": 712.5
+   },
+   {
+    "src": "rotor",
+    "dst": "motor",
+    "rate": 30.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 540.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 540.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 540.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 180.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 45.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 45.0
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 90.0
+   },
+   {
+    "src": "stator",
+    "dst": "motor",
+    "rate": 30.0
+   },
+   {
+    "src": "motor",
+    "dst": "modularEngine",
+    "rate": 15.0
+   },
+   {
+    "src": "rotor",
+    "dst": "modularEngine",
+    "rate": 112.5
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 112.5
+   },
+   {
+    "src": "plastic",
+    "dst": "modularEngine",
+    "rate": 75.0
+   }
+  ],
+  "raw": {
+   "ironOre": 1430.625,
+   "coal": 540.0,
+   "copperOre": 45.0,
+   "crudeOil": 112.5
+  },
+  "byp": {
+   "HOR": 37.5
+  },
+  "ext": {},
+  "need": {
+   "modularEngine": 7.5,
+   "motor": 15.0,
+   "rotor": 142.5,
+   "ironRod": 890.625,
+   "ironIngot": 890.625,
+   "screw": 712.5,
+   "stator": 30.0,
+   "steelPipe": 180.0,
+   "steelIngot": 540.0,
+   "wire": 90.0,
+   "copperIngot": 45.0,
+   "plastic": 75.0
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 8,
+    "Assembleur": 37,
+    "Constructeur": 90,
+    "Fonderie": 32,
+    "Forge": 12,
+    "Raffinerie": 4
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 24,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 9,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 2005,
+   "locked": 0,
+   "nMach": 183
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 8,
+    "Assembleur": 37,
+    "Constructeur": 90,
+    "Fonderie": 32,
+    "Forge": 12,
+    "Raffinerie": 4
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 24,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 9,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 2005,
+   "locked": 6,
+   "nMach": 183
+  }
+ },
+ {
+  "out": "adaptiveControlUnit",
+  "rate": 7.5,
+  "nodes": {
+   "adaptiveControlUnit": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Fabricant"
+   },
+   "automatedWiring": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Assembleur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 4.5,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 270.0,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 270.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 31.5,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 27.75,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 832.5,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 12.0,
+    "machine": "Constructeur"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 18.0,
+    "machine": "Constructeur"
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 225.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 270.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 270.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 270.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 90.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 832.5
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 472.5
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 45.0
+   },
+   {
+    "src": "stator",
+    "dst": "automatedWiring",
+    "rate": 15.0
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 900.0
+   },
+   {
+    "src": "cable",
+    "dst": "automatedWiring",
+    "rate": 300.0
+   },
+   {
+    "src": "automatedWiring",
+    "dst": "adaptiveControlUnit",
+    "rate": 15.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 360.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 180.0
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 225.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 90.0
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "adaptiveControlUnit",
+    "rate": 45.0
+   },
+   {
+    "src": "plastic",
+    "dst": "adaptiveControlUnit",
+    "rate": 60.0
+   }
+  ],
+  "raw": {
+   "ironOre": 270.0,
+   "coal": 270.0,
+   "copperOre": 832.5,
+   "crudeOil": 225.0
+  },
+  "byp": {
+   "HOR": 75.0
+  },
+  "ext": {},
+  "need": {
+   "adaptiveControlUnit": 7.5,
+   "automatedWiring": 15.0,
+   "stator": 15.0,
+   "steelPipe": 90.0,
+   "steelIngot": 270.0,
+   "wire": 945.0,
+   "copperIngot": 832.5,
+   "cable": 300.0,
+   "circuitBoard": 45.0,
+   "copperSheet": 180.0,
+   "plastic": 150.0
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 8,
+    "Assembleur": 17,
+    "Constructeur": 67,
+    "Forge": 6,
+    "Fonderie": 28,
+    "Raffinerie": 8
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 14,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 2,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 1611,
+   "locked": 0,
+   "nMach": 134
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 8,
+    "Assembleur": 17,
+    "Constructeur": 67,
+    "Forge": 6,
+    "Fonderie": 28,
+    "Raffinerie": 8
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 14,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 2,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 1611,
+   "locked": 7,
+   "nMach": 134
+  }
+ },
+ {
+  "out": "magneticFieldGenerator",
+  "rate": 7.5,
+  "nodes": {
+   "magneticFieldGenerator": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Fabricant"
+   },
+   "supercomputer": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Fabricant"
+   },
+   "computer": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 21.818181818181817,
+    "machine": "Fabricant"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 58.18181818181817,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 180.54545454545453,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 140.0,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 4200.0,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 72.0,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 2160.0,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 15.709090909090907,
+    "machine": "Constructeur"
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 39.272727272727266,
+    "machine": "Constructeur"
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 424.3636363636364,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 6,
+    "rate": null,
+    "count": 474.90909090909093,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 7,
+    "rate": null,
+    "count": 453.45454545454544,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 8,
+    "rate": 43303.63636363637,
+    "count": null,
+    "machine": null
+   },
+   "aiLimiter": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 12.0,
+    "machine": "Assembleur"
+   },
+   "quickwire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   },
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 5.0,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 225.0,
+    "count": null,
+    "machine": null
+   },
+   "HMF": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 30.0,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 120.0,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 144.0,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 216.0,
+    "machine": "Constructeur"
+   },
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 75.0,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 450.0,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 660.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 29737.5,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 600.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 27000.0,
+    "count": null,
+    "machine": null
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 45.0,
+    "machine": "Constructeur"
+   },
+   "battery": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Fabricant"
+   },
+   "sulfuricAcid": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.2,
+    "machine": "Raffinerie"
+   },
+   "sulfur": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 210.0,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 491.25,
+    "count": null,
+    "machine": null
+   },
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 1.5625,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 187.50000000000003,
+    "count": null,
+    "machine": null
+   },
+   "aluminumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.25,
+    "machine": "Forge"
+   },
+   "aluminumScrap": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.3125,
+    "machine": "Raffinerie"
+   },
+   "silica": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Raffinerie"
+   },
+   "rawQuartz": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 30.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 4200.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 3610.9090909090905
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 1745.4545454545453
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 2160.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 872.7272727272726
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "computer",
+    "rate": 436.3636363636363
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 589.090909090909
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 1178.181818181818
+   },
+   {
+    "src": "cable",
+    "dst": "computer",
+    "rate": 392.7272727272727
+   },
+   {
+    "src": "plastic",
+    "dst": "computer",
+    "rate": 567.2727272727273
+   },
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 13603.636363636364
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 7123.636363636364
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 4243.636363636364
+   },
+   {
+    "src": "screw",
+    "dst": "computer",
+    "rate": 1134.5454545454545
+   },
+   {
+    "src": "computer",
+    "dst": "supercomputer",
+    "rate": 60.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "aiLimiter",
+    "rate": 60.0
+   },
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 225.0
+   },
+   {
+    "src": "cateriumIngot",
+    "dst": "quickwire",
+    "rate": 75.0
+   },
+   {
+    "src": "quickwire",
+    "dst": "aiLimiter",
+    "rate": 300.0
+   },
+   {
+    "src": "aiLimiter",
+    "dst": "supercomputer",
+    "rate": 30.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 6480.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 4320.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 8640.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 720.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 2880.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "HMF",
+    "rate": 240.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 29700.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 29700.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 27000.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 1800.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 27000.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 9000.0
+   },
+   {
+    "src": "EIB",
+    "dst": "HMF",
+    "rate": 300.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 2700.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "HMF",
+    "rate": 900.0
+   },
+   {
+    "src": "screw",
+    "dst": "HMF",
+    "rate": 7200.0
+   },
+   {
+    "src": "HMF",
+    "dst": "supercomputer",
+    "rate": 30.0
+   },
+   {
+    "src": "supercomputer",
+    "dst": "magneticFieldGenerator",
+    "rate": 15.0
+   },
+   {
+    "src": "sulfur",
+    "dst": "sulfuricAcid",
+    "rate": 210.0
+   },
+   {
+    "src": "water",
+    "dst": "sulfuricAcid",
+    "rate": 210.0
+   },
+   {
+    "src": "sulfuricAcid",
+    "dst": "battery",
+    "rate": 210.0
+   },
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 187.5
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 281.25
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "battery",
+    "rate": 150.0
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "aluminumScrap",
+    "rate": 75.0
+   },
+   {
+    "src": "coal",
+    "dst": "aluminumScrap",
+    "rate": 37.5
+   },
+   {
+    "src": "aluminumScrap",
+    "dst": "aluminumIngot",
+    "rate": 112.5
+   },
+   {
+    "src": "rawQuartz",
+    "dst": "silica",
+    "rate": 30.0
+   },
+   {
+    "src": "silica",
+    "dst": "aluminumIngot",
+    "rate": 37.5
+   },
+   {
+    "src": "aluminumIngot",
+    "dst": "battery",
+    "rate": 75.0
+   },
+   {
+    "src": "battery",
+    "dst": "magneticFieldGenerator",
+    "rate": 30.0
+   }
+  ],
+  "raw": {
+   "copperOre": 4200.0,
+   "crudeOil": 2160.0,
+   "ironOre": 43303.63636363637,
+   "caterium": 225.0,
+   "coal": 29737.5,
+   "limestone": 27000.0,
+   "sulfur": 210.0,
+   "water": 491.25,
+   "bauxite": 187.50000000000003,
+   "rawQuartz": 30.0
+  },
+  "byp": {
+   "HOR": 720.0,
+   "silica": 62.50000000000001
+  },
+  "ext": {},
+  "need": {
+   "magneticFieldGenerator": 7.5,
+   "supercomputer": 15.0,
+   "computer": 60.0,
+   "circuitBoard": 436.3636363636363,
+   "copperSheet": 1805.4545454545453,
+   "copperIngot": 4200.0,
+   "plastic": 1440.0,
+   "cable": 392.7272727272727,
+   "wire": 1178.181818181818,
+   "screw": 16974.545454545456,
+   "ironRod": 7123.636363636364,
+   "ironIngot": 13603.636363636364,
+   "aiLimiter": 30.0,
+   "quickwire": 300.0,
+   "cateriumIngot": 75.0,
+   "HMF": 30.0,
+   "modularFrame": 240.0,
+   "RIP": 720.0,
+   "ironPlate": 4320.0,
+   "EIB": 300.0,
+   "steelBeam": 1800.0,
+   "steelIngot": 29700.0,
+   "concrete": 9000.0,
+   "steelPipe": 900.0,
+   "battery": 30.0,
+   "sulfuricAcid": 210.0,
+   "aluminaSolution": 225.0,
+   "aluminumIngot": 75.0,
+   "aluminumScrap": 112.5,
+   "silica": 37.5
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 38,
+    "Assembleur": 440,
+    "Constructeur": 2454,
+    "Fonderie": 599,
+    "Raffinerie": 81,
+    "Forge": 662
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 70,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 18,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 722,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 496,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 450,
+     "m": "Extracteur Mk1"
+    },
+    "sulfur": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 5,
+     "m": "Extracteur d'eau"
+    },
+    "bauxite": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 43499,
+   "locked": 0,
+   "nMach": 4274
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 38,
+    "Assembleur": 440,
+    "Constructeur": 2454,
+    "Fonderie": 599,
+    "Raffinerie": 81,
+    "Forge": 662
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 70,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 18,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 722,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 496,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 450,
+     "m": "Extracteur Mk1"
+    },
+    "sulfur": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 5,
+     "m": "Extracteur d'eau"
+    },
+    "bauxite": {
+     "count": 4,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 43499,
+   "locked": 8,
+   "nMach": 4274
+  }
+ },
+ {
+  "out": "motor",
+  "rate": 1.0,
+  "nodes": {
+   "motor": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 0.13333333333333333,
+    "machine": "Assembleur"
+   },
+   "rotor": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.4,
+    "machine": "Assembleur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.8333333333333334,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 0.4166666666666667,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 48.5,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Constructeur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.4,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.6,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.8,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 36.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.2,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.1,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 3.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 12.5
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 12.5
+   },
+   {
+    "src": "ironRod",
+    "dst": "rotor",
+    "rate": 10.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 2.5
+   },
+   {
+    "src": "screw",
+    "dst": "rotor",
+    "rate": 10.0
+   },
+   {
+    "src": "rotor",
+    "dst": "motor",
+    "rate": 2.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 36.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 36.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 36.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 12.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 3.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 3.0
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 6.0
+   },
+   {
+    "src": "stator",
+    "dst": "motor",
+    "rate": 2.0
+   }
+  ],
+  "raw": {
+   "ironOre": 48.5,
+   "coal": 36.0,
+   "copperOre": 3.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "motor": 1.0,
+   "rotor": 2.0,
+   "ironRod": 12.5,
+   "ironIngot": 12.5,
+   "screw": 10.0,
+   "stator": 2.0,
+   "steelPipe": 12.0,
+   "steelIngot": 36.0,
+   "wire": 6.0,
+   "copperIngot": 3.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 3,
+    "Constructeur": 4,
+    "Fonderie": 2,
+    "Forge": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 100,
+   "locked": 0,
+   "nMach": 10
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 3,
+    "Constructeur": 4,
+    "Fonderie": 2,
+    "Forge": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 100,
+   "locked": 0,
+   "nMach": 10
+  }
+ },
+ {
+  "out": "motor",
+  "rate": 30.0,
+  "nodes": {
+   "motor": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Assembleur"
+   },
+   "rotor": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 12.0,
+    "machine": "Assembleur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 25.0,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 12.5,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 1455.0,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Constructeur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 12.0,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 18.0,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 24.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 1080.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 90.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 375.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 375.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "rotor",
+    "rate": 300.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 75.0
+   },
+   {
+    "src": "screw",
+    "dst": "rotor",
+    "rate": 300.0
+   },
+   {
+    "src": "rotor",
+    "dst": "motor",
+    "rate": 60.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 1080.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 1080.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 1080.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 360.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 90.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 90.0
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 180.0
+   },
+   {
+    "src": "stator",
+    "dst": "motor",
+    "rate": 60.0
+   }
+  ],
+  "raw": {
+   "ironOre": 1455.0,
+   "coal": 1080.0,
+   "copperOre": 90.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "motor": 30.0,
+   "rotor": 60.0,
+   "ironRod": 375.0,
+   "ironIngot": 375.0,
+   "screw": 300.0,
+   "stator": 60.0,
+   "steelPipe": 360.0,
+   "steelIngot": 1080.0,
+   "wire": 180.0,
+   "copperIngot": 90.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 28,
+    "Constructeur": 57,
+    "Fonderie": 16,
+    "Forge": 24
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 25,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 18,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 1321,
+   "locked": 0,
+   "nMach": 125
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 28,
+    "Constructeur": 57,
+    "Fonderie": 16,
+    "Forge": 24
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 25,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 18,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 1321,
+   "locked": 0,
+   "nMach": 125
+  }
+ },
+ {
+  "out": "screw",
+  "rate": 240.0,
+  "nodes": {
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.0,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 60.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 60.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 60.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 60.0
+   }
+  ],
+  "raw": {
+   "ironOre": 60.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "screw": 240.0,
+   "ironRod": 60.0,
+   "ironIngot": 60.0
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 10,
+    "Fonderie": 2
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 53,
+   "locked": 0,
+   "nMach": 12
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 10,
+    "Fonderie": 2
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 53,
+   "locked": 0,
+   "nMach": 12
+  }
+ },
+ {
+  "out": "ironPlate",
+  "rate": 20.0,
+  "nodes": {
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 30.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 30.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 30.0
+   }
+  ],
+  "raw": {
+   "ironOre": 30.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "ironPlate": 20.0,
+   "ironIngot": 30.0
+  },
+  "totals99": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  },
+  "totals4": {
+   "machines": {
+    "Constructeur": 1,
+    "Fonderie": 1
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 13,
+   "locked": 0,
+   "nMach": 2
+  }
+ },
+ {
+  "out": "HMF",
+  "rate": 1.0,
+  "nodes": {
+   "HMF": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.8,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 7.2,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 14.8,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 1434.0,
+    "count": null,
+    "machine": null
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 13.2,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 15.2,
+    "machine": "Constructeur"
+   },
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.5,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 15.0,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 22.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 990.0,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 20.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 900.0,
+    "count": null,
+    "machine": null
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 444.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 216.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 144.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 228.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 132.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 288.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 24.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 96.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "HMF",
+    "rate": 8.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 990.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 990.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 900.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 60.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 900.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 300.0
+   },
+   {
+    "src": "EIB",
+    "dst": "HMF",
+    "rate": 10.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 90.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "HMF",
+    "rate": 30.0
+   },
+   {
+    "src": "screw",
+    "dst": "HMF",
+    "rate": 240.0
+   }
+  ],
+  "raw": {
+   "ironOre": 1434.0,
+   "coal": 990.0,
+   "limestone": 900.0
+  },
+  "byp": {},
+  "ext": {},
+  "need": {
+   "HMF": 1.0,
+   "modularFrame": 8.0,
+   "RIP": 24.0,
+   "ironPlate": 144.0,
+   "ironIngot": 444.0,
+   "screw": 528.0,
+   "ironRod": 228.0,
+   "EIB": 10.0,
+   "steelBeam": 60.0,
+   "steelIngot": 990.0,
+   "concrete": 300.0,
+   "steelPipe": 30.0
+  },
+  "totals99": {
+   "machines": {
+    "Assembleur": 13,
+    "Constructeur": 75,
+    "Fonderie": 15,
+    "Forge": 22
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 24,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 17,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 15,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 1187,
+   "locked": 0,
+   "nMach": 125
+  },
+  "totals4": {
+   "machines": {
+    "Assembleur": 13,
+    "Constructeur": 75,
+    "Fonderie": 15,
+    "Forge": 22
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 24,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 17,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 15,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 1187,
+   "locked": 0,
+   "nMach": 125
+  }
+ },
+ {
+  "out": "supercomputer",
+  "rate": 3.75,
+  "nodes": {
+   "supercomputer": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Fabricant"
+   },
+   "computer": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 5.454545454545454,
+    "machine": "Fabricant"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 14.545454545454543,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 45.13636363636363,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 35.0,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 1050.0,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 18.0,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 540.0,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 3.927272727272727,
+    "machine": "Constructeur"
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 9.818181818181817,
+    "machine": "Constructeur"
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 106.0909090909091,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 118.72727272727273,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 6,
+    "rate": null,
+    "count": 113.36363636363636,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 7,
+    "rate": 10825.909090909092,
+    "count": null,
+    "machine": null
+   },
+   "aiLimiter": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 3.0,
+    "machine": "Assembleur"
+   },
+   "quickwire": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   },
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 1.25,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 56.25,
+    "count": null,
+    "machine": null
+   },
+   "HMF": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 7.5,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 30.0,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 36.0,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 54.0,
+    "machine": "Constructeur"
+   },
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 18.75,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 112.5,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 165.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 7425.0,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 150.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 6750.0,
+    "count": null,
+    "machine": null
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 11.25,
+    "machine": "Constructeur"
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 1050.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 902.7272727272726
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 436.3636363636363
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 540.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 218.18181818181816
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "computer",
+    "rate": 109.09090909090908
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 147.27272727272725
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 294.5454545454545
+   },
+   {
+    "src": "cable",
+    "dst": "computer",
+    "rate": 98.18181818181817
+   },
+   {
+    "src": "plastic",
+    "dst": "computer",
+    "rate": 141.8181818181818
+   },
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 3400.909090909091
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 1780.909090909091
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 1060.909090909091
+   },
+   {
+    "src": "screw",
+    "dst": "computer",
+    "rate": 283.6363636363636
+   },
+   {
+    "src": "computer",
+    "dst": "supercomputer",
+    "rate": 15.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "aiLimiter",
+    "rate": 15.0
+   },
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 56.25
+   },
+   {
+    "src": "cateriumIngot",
+    "dst": "quickwire",
+    "rate": 18.75
+   },
+   {
+    "src": "quickwire",
+    "dst": "aiLimiter",
+    "rate": 75.0
+   },
+   {
+    "src": "aiLimiter",
+    "dst": "supercomputer",
+    "rate": 7.5
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 1620.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 1080.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 2160.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 180.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 720.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "HMF",
+    "rate": 60.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 7425.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 7425.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 6750.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 450.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 6750.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 2250.0
+   },
+   {
+    "src": "EIB",
+    "dst": "HMF",
+    "rate": 75.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 675.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "HMF",
+    "rate": 225.0
+   },
+   {
+    "src": "screw",
+    "dst": "HMF",
+    "rate": 1800.0
+   },
+   {
+    "src": "HMF",
+    "dst": "supercomputer",
+    "rate": 7.5
+   }
+  ],
+  "raw": {
+   "copperOre": 1050.0,
+   "crudeOil": 540.0,
+   "ironOre": 10825.909090909092,
+   "caterium": 56.25,
+   "coal": 7425.0,
+   "limestone": 6750.0
+  },
+  "byp": {
+   "HOR": 180.0
+  },
+  "ext": {},
+  "need": {
+   "supercomputer": 3.75,
+   "computer": 15.0,
+   "circuitBoard": 109.09090909090908,
+   "copperSheet": 451.3636363636363,
+   "copperIngot": 1050.0,
+   "plastic": 360.0,
+   "cable": 98.18181818181817,
+   "wire": 294.5454545454545,
+   "screw": 4243.636363636364,
+   "ironRod": 1780.909090909091,
+   "ironIngot": 3400.909090909091,
+   "aiLimiter": 7.5,
+   "quickwire": 75.0,
+   "cateriumIngot": 18.75,
+   "HMF": 7.5,
+   "modularFrame": 60.0,
+   "RIP": 180.0,
+   "ironPlate": 1080.0,
+   "EIB": 75.0,
+   "steelBeam": 450.0,
+   "steelIngot": 7425.0,
+   "concrete": 2250.0,
+   "steelPipe": 225.0
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 7,
+    "Assembleur": 111,
+    "Constructeur": 617,
+    "Fonderie": 151,
+    "Raffinerie": 18,
+    "Forge": 165
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 18,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 5,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 181,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 124,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 113,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 10687,
+   "locked": 0,
+   "nMach": 1069
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 7,
+    "Assembleur": 111,
+    "Constructeur": 617,
+    "Fonderie": 151,
+    "Raffinerie": 18,
+    "Forge": 165
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 18,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 5,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 181,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 124,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 113,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 10687,
+   "locked": 7,
+   "nMach": 1069
+  }
+ },
+ {
+  "out": "plastic",
+  "rate": 20.0,
+  "nodes": {
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 1,
+    "rate": 30.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 30.0
+   }
+  ],
+  "raw": {
+   "crudeOil": 30.0
+  },
+  "byp": {
+   "HOR": 10.0
+  },
+  "ext": {},
+  "need": {
+   "plastic": 20.0
+  },
+  "totals99": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 70,
+   "locked": 0,
+   "nMach": 1
+  },
+  "totals4": {
+   "machines": {
+    "Raffinerie": 1
+   },
+   "rawMachines": {
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 70,
+   "locked": 5,
+   "nMach": 1
+  }
+ },
+ {
+  "out": "aluminumIngot",
+  "rate": 60.0,
+  "nodes": {
+   "aluminumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Forge"
+   },
+   "aluminumScrap": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.25,
+    "machine": "Raffinerie"
+   },
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.4166666666666667,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 50.0,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 75.0,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 30.0,
+    "count": null,
+    "machine": null
+   },
+   "silica": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.2,
+    "machine": "Raffinerie"
+   },
+   "rawQuartz": {
+    "raw": true,
+    "ext": false,
+    "d": 2,
+    "rate": 24.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 50.0
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 75.0
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "aluminumScrap",
+    "rate": 60.0
+   },
+   {
+    "src": "coal",
+    "dst": "aluminumScrap",
+    "rate": 30.0
+   },
+   {
+    "src": "aluminumScrap",
+    "dst": "aluminumIngot",
+    "rate": 90.0
+   },
+   {
+    "src": "rawQuartz",
+    "dst": "silica",
+    "rate": 24.0
+   },
+   {
+    "src": "silica",
+    "dst": "aluminumIngot",
+    "rate": 30.0
+   }
+  ],
+  "raw": {
+   "bauxite": 50.0,
+   "water": 75.0,
+   "coal": 30.0,
+   "rawQuartz": 24.0
+  },
+  "byp": {
+   "silica": 16.666666666666668
+  },
+  "ext": {},
+  "need": {
+   "aluminumIngot": 60.0,
+   "aluminumScrap": 90.0,
+   "aluminaSolution": 60.0,
+   "silica": 30.0
+  },
+  "totals99": {
+   "machines": {
+    "Forge": 1,
+    "Raffinerie": 3
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 141,
+   "locked": 0,
+   "nMach": 4
+  },
+  "totals4": {
+   "machines": {
+    "Forge": 1,
+    "Raffinerie": 3
+   },
+   "rawMachines": {
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "coal": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 141,
+   "locked": 7,
+   "nMach": 4
+  }
+ },
+ {
+  "out": "magneticFieldGenerator",
+  "rate": 1.0,
+  "nodes": {
+   "magneticFieldGenerator": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Fabricant"
+   },
+   "supercomputer": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.5333333333333333,
+    "machine": "Fabricant"
+   },
+   "computer": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.909090909090909,
+    "machine": "Fabricant"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 7.757575757575759,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 24.072727272727274,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 18.666666666666668,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 560.0,
+    "count": null,
+    "machine": null
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 9.6,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 288.0,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 2.0945454545454547,
+    "machine": "Constructeur"
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 5.236363636363636,
+    "machine": "Constructeur"
+   },
+   "screw": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 56.58181818181818,
+    "machine": "Constructeur"
+   },
+   "ironRod": {
+    "raw": false,
+    "ext": false,
+    "d": 6,
+    "rate": null,
+    "count": 63.32121212121212,
+    "machine": "Constructeur"
+   },
+   "ironIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 7,
+    "rate": null,
+    "count": 60.46060606060607,
+    "machine": "Fonderie"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 8,
+    "rate": 5773.818181818182,
+    "count": null,
+    "machine": null
+   },
+   "aiLimiter": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.6,
+    "machine": "Assembleur"
+   },
+   "quickwire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.8,
+    "machine": "Constructeur"
+   },
+   "cateriumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 0.6666666666666666,
+    "machine": "Fonderie"
+   },
+   "caterium": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 30.0,
+    "count": null,
+    "machine": null
+   },
+   "HMF": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Assembleur"
+   },
+   "modularFrame": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 16.0,
+    "machine": "Assembleur"
+   },
+   "RIP": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 19.2,
+    "machine": "Assembleur"
+   },
+   "ironPlate": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 28.8,
+    "machine": "Constructeur"
+   },
+   "EIB": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 10.0,
+    "machine": "Assembleur"
+   },
+   "steelBeam": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 60.0,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 5,
+    "rate": null,
+    "count": 88.0,
+    "machine": "Forge"
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 6,
+    "rate": 3965.0,
+    "count": null,
+    "machine": null
+   },
+   "concrete": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 80.0,
+    "machine": "Constructeur"
+   },
+   "limestone": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 3600.0,
+    "count": null,
+    "machine": null
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   },
+   "battery": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 0.5333333333333333,
+    "machine": "Fabricant"
+   },
+   "sulfuricAcid": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.56,
+    "machine": "Raffinerie"
+   },
+   "sulfur": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 28.000000000000004,
+    "count": null,
+    "machine": null
+   },
+   "water": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 65.5,
+    "count": null,
+    "machine": null
+   },
+   "aluminaSolution": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 0.20833333333333334,
+    "machine": "Raffinerie"
+   },
+   "bauxite": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 25.0,
+    "count": null,
+    "machine": null
+   },
+   "aluminumIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 0.16666666666666666,
+    "machine": "Forge"
+   },
+   "aluminumScrap": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.041666666666666664,
+    "machine": "Raffinerie"
+   },
+   "silica": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 0.03333333333333333,
+    "machine": "Raffinerie"
+   },
+   "rawQuartz": {
+    "raw": true,
+    "ext": false,
+    "d": 4,
+    "rate": 4.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 560.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 481.4545454545455
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 232.72727272727275
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 288.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 116.36363636363637
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "computer",
+    "rate": 58.18181818181819
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 78.54545454545455
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 157.0909090909091
+   },
+   {
+    "src": "cable",
+    "dst": "computer",
+    "rate": 52.36363636363637
+   },
+   {
+    "src": "plastic",
+    "dst": "computer",
+    "rate": 75.63636363636364
+   },
+   {
+    "src": "ironOre",
+    "dst": "ironIngot",
+    "rate": 1813.818181818182
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironRod",
+    "rate": 949.8181818181818
+   },
+   {
+    "src": "ironRod",
+    "dst": "screw",
+    "rate": 565.8181818181818
+   },
+   {
+    "src": "screw",
+    "dst": "computer",
+    "rate": 151.27272727272728
+   },
+   {
+    "src": "computer",
+    "dst": "supercomputer",
+    "rate": 8.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "aiLimiter",
+    "rate": 8.0
+   },
+   {
+    "src": "caterium",
+    "dst": "cateriumIngot",
+    "rate": 30.0
+   },
+   {
+    "src": "cateriumIngot",
+    "dst": "quickwire",
+    "rate": 10.0
+   },
+   {
+    "src": "quickwire",
+    "dst": "aiLimiter",
+    "rate": 40.0
+   },
+   {
+    "src": "aiLimiter",
+    "dst": "supercomputer",
+    "rate": 4.0
+   },
+   {
+    "src": "ironIngot",
+    "dst": "ironPlate",
+    "rate": 864.0
+   },
+   {
+    "src": "ironPlate",
+    "dst": "RIP",
+    "rate": 576.0
+   },
+   {
+    "src": "screw",
+    "dst": "RIP",
+    "rate": 1152.0
+   },
+   {
+    "src": "RIP",
+    "dst": "modularFrame",
+    "rate": 96.0
+   },
+   {
+    "src": "ironRod",
+    "dst": "modularFrame",
+    "rate": 384.0
+   },
+   {
+    "src": "modularFrame",
+    "dst": "HMF",
+    "rate": 32.0
+   },
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 3960.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 3960.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelBeam",
+    "rate": 3600.0
+   },
+   {
+    "src": "steelBeam",
+    "dst": "EIB",
+    "rate": 240.0
+   },
+   {
+    "src": "limestone",
+    "dst": "concrete",
+    "rate": 3600.0
+   },
+   {
+    "src": "concrete",
+    "dst": "EIB",
+    "rate": 1200.0
+   },
+   {
+    "src": "EIB",
+    "dst": "HMF",
+    "rate": 40.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 360.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "HMF",
+    "rate": 120.0
+   },
+   {
+    "src": "screw",
+    "dst": "HMF",
+    "rate": 960.0
+   },
+   {
+    "src": "HMF",
+    "dst": "supercomputer",
+    "rate": 4.0
+   },
+   {
+    "src": "supercomputer",
+    "dst": "magneticFieldGenerator",
+    "rate": 2.0
+   },
+   {
+    "src": "sulfur",
+    "dst": "sulfuricAcid",
+    "rate": 28.000000000000004
+   },
+   {
+    "src": "water",
+    "dst": "sulfuricAcid",
+    "rate": 28.000000000000004
+   },
+   {
+    "src": "sulfuricAcid",
+    "dst": "battery",
+    "rate": 28.0
+   },
+   {
+    "src": "bauxite",
+    "dst": "aluminaSolution",
+    "rate": 25.0
+   },
+   {
+    "src": "water",
+    "dst": "aluminaSolution",
+    "rate": 37.5
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "battery",
+    "rate": 20.0
+   },
+   {
+    "src": "aluminaSolution",
+    "dst": "aluminumScrap",
+    "rate": 10.0
+   },
+   {
+    "src": "coal",
+    "dst": "aluminumScrap",
+    "rate": 5.0
+   },
+   {
+    "src": "aluminumScrap",
+    "dst": "aluminumIngot",
+    "rate": 15.0
+   },
+   {
+    "src": "rawQuartz",
+    "dst": "silica",
+    "rate": 4.0
+   },
+   {
+    "src": "silica",
+    "dst": "aluminumIngot",
+    "rate": 5.0
+   },
+   {
+    "src": "aluminumIngot",
+    "dst": "battery",
+    "rate": 10.0
+   },
+   {
+    "src": "battery",
+    "dst": "magneticFieldGenerator",
+    "rate": 4.0
+   }
+  ],
+  "raw": {
+   "copperOre": 560.0,
+   "crudeOil": 288.0,
+   "ironOre": 5773.818181818182,
+   "caterium": 30.0,
+   "coal": 3965.0,
+   "limestone": 3600.0,
+   "sulfur": 28.000000000000004,
+   "water": 65.5,
+   "bauxite": 25.0,
+   "rawQuartz": 4.0
+  },
+  "byp": {
+   "HOR": 96.0,
+   "silica": 8.333333333333332
+  },
+  "ext": {},
+  "need": {
+   "magneticFieldGenerator": 1.0,
+   "supercomputer": 2.0,
+   "computer": 8.0,
+   "circuitBoard": 58.18181818181819,
+   "copperSheet": 240.72727272727275,
+   "copperIngot": 560.0,
+   "plastic": 192.0,
+   "cable": 52.36363636363637,
+   "wire": 157.0909090909091,
+   "screw": 2263.272727272727,
+   "ironRod": 949.8181818181818,
+   "ironIngot": 1813.818181818182,
+   "aiLimiter": 4.0,
+   "quickwire": 40.0,
+   "cateriumIngot": 10.0,
+   "HMF": 4.0,
+   "modularFrame": 32.0,
+   "RIP": 96.0,
+   "ironPlate": 576.0,
+   "EIB": 40.0,
+   "steelBeam": 240.0,
+   "steelIngot": 3960.0,
+   "concrete": 1200.0,
+   "steelPipe": 120.0,
+   "battery": 4.0,
+   "sulfuricAcid": 28.0,
+   "aluminaSolution": 30.0,
+   "aluminumIngot": 10.0,
+   "aluminumScrap": 15.0,
+   "silica": 5.0
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 6,
+    "Assembleur": 60,
+    "Constructeur": 331,
+    "Fonderie": 81,
+    "Raffinerie": 14,
+    "Forge": 89
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 10,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 3,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 97,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 67,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 60,
+     "m": "Extracteur Mk1"
+    },
+    "sulfur": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 6052,
+   "locked": 0,
+   "nMach": 581
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 6,
+    "Assembleur": 60,
+    "Constructeur": 331,
+    "Fonderie": 81,
+    "Raffinerie": 14,
+    "Forge": 89
+   },
+   "rawMachines": {
+    "copperOre": {
+     "count": 10,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 3,
+     "m": "Extracteur de pétrole"
+    },
+    "ironOre": {
+     "count": 97,
+     "m": "Extracteur Mk1"
+    },
+    "caterium": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 67,
+     "m": "Extracteur Mk1"
+    },
+    "limestone": {
+     "count": 60,
+     "m": "Extracteur Mk1"
+    },
+    "sulfur": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "water": {
+     "count": 1,
+     "m": "Extracteur d'eau"
+    },
+    "bauxite": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    },
+    "rawQuartz": {
+     "count": 1,
+     "m": "Extracteur Mk1"
+    }
+   },
+   "power": 6052,
+   "locked": 8,
+   "nMach": 581
+  }
+ },
+ {
+  "out": "adaptiveControlUnit",
+  "rate": 2.5,
+  "nodes": {
+   "adaptiveControlUnit": {
+    "raw": false,
+    "ext": false,
+    "d": 0,
+    "rate": null,
+    "count": 2.5,
+    "machine": "Fabricant"
+   },
+   "automatedWiring": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.5,
+    "machine": "Assembleur"
+   },
+   "stator": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 1.0,
+    "machine": "Assembleur"
+   },
+   "steelPipe": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 1.5,
+    "machine": "Constructeur"
+   },
+   "steelIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 2.0,
+    "machine": "Forge"
+   },
+   "ironOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 90.0,
+    "count": null,
+    "machine": null
+   },
+   "coal": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 90.0,
+    "count": null,
+    "machine": null
+   },
+   "wire": {
+    "raw": false,
+    "ext": false,
+    "d": 3,
+    "rate": null,
+    "count": 10.5,
+    "machine": "Constructeur"
+   },
+   "copperIngot": {
+    "raw": false,
+    "ext": false,
+    "d": 4,
+    "rate": null,
+    "count": 9.25,
+    "machine": "Fonderie"
+   },
+   "copperOre": {
+    "raw": true,
+    "ext": false,
+    "d": 5,
+    "rate": 277.5,
+    "count": null,
+    "machine": null
+   },
+   "cable": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 4.0,
+    "machine": "Constructeur"
+   },
+   "circuitBoard": {
+    "raw": false,
+    "ext": false,
+    "d": 1,
+    "rate": null,
+    "count": 2.0,
+    "machine": "Assembleur"
+   },
+   "copperSheet": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 6.0,
+    "machine": "Constructeur"
+   },
+   "plastic": {
+    "raw": false,
+    "ext": false,
+    "d": 2,
+    "rate": null,
+    "count": 2.5,
+    "machine": "Raffinerie"
+   },
+   "crudeOil": {
+    "raw": true,
+    "ext": false,
+    "d": 3,
+    "rate": 75.0,
+    "count": null,
+    "machine": null
+   }
+  },
+  "edges": [
+   {
+    "src": "ironOre",
+    "dst": "steelIngot",
+    "rate": 90.0
+   },
+   {
+    "src": "coal",
+    "dst": "steelIngot",
+    "rate": 90.0
+   },
+   {
+    "src": "steelIngot",
+    "dst": "steelPipe",
+    "rate": 90.0
+   },
+   {
+    "src": "steelPipe",
+    "dst": "stator",
+    "rate": 30.0
+   },
+   {
+    "src": "copperOre",
+    "dst": "copperIngot",
+    "rate": 277.5
+   },
+   {
+    "src": "copperIngot",
+    "dst": "wire",
+    "rate": 157.5
+   },
+   {
+    "src": "wire",
+    "dst": "stator",
+    "rate": 15.0
+   },
+   {
+    "src": "stator",
+    "dst": "automatedWiring",
+    "rate": 5.0
+   },
+   {
+    "src": "wire",
+    "dst": "cable",
+    "rate": 300.0
+   },
+   {
+    "src": "cable",
+    "dst": "automatedWiring",
+    "rate": 100.0
+   },
+   {
+    "src": "automatedWiring",
+    "dst": "adaptiveControlUnit",
+    "rate": 5.0
+   },
+   {
+    "src": "copperIngot",
+    "dst": "copperSheet",
+    "rate": 120.0
+   },
+   {
+    "src": "copperSheet",
+    "dst": "circuitBoard",
+    "rate": 60.0
+   },
+   {
+    "src": "crudeOil",
+    "dst": "plastic",
+    "rate": 75.0
+   },
+   {
+    "src": "plastic",
+    "dst": "circuitBoard",
+    "rate": 30.0
+   },
+   {
+    "src": "circuitBoard",
+    "dst": "adaptiveControlUnit",
+    "rate": 15.0
+   },
+   {
+    "src": "plastic",
+    "dst": "adaptiveControlUnit",
+    "rate": 20.0
+   }
+  ],
+  "raw": {
+   "ironOre": 90.0,
+   "coal": 90.0,
+   "copperOre": 277.5,
+   "crudeOil": 75.0
+  },
+  "byp": {
+   "HOR": 25.0
+  },
+  "ext": {},
+  "need": {
+   "adaptiveControlUnit": 2.5,
+   "automatedWiring": 5.0,
+   "stator": 5.0,
+   "steelPipe": 30.0,
+   "steelIngot": 90.0,
+   "wire": 315.0,
+   "copperIngot": 277.5,
+   "cable": 100.0,
+   "circuitBoard": 15.0,
+   "copperSheet": 60.0,
+   "plastic": 50.0
+  },
+  "totals99": {
+   "machines": {
+    "Fabricant": 3,
+    "Assembleur": 6,
+    "Constructeur": 23,
+    "Forge": 2,
+    "Fonderie": 10,
+    "Raffinerie": 3
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 594,
+   "locked": 0,
+   "nMach": 47
+  },
+  "totals4": {
+   "machines": {
+    "Fabricant": 3,
+    "Assembleur": 6,
+    "Constructeur": 23,
+    "Forge": 2,
+    "Fonderie": 10,
+    "Raffinerie": 3
+   },
+   "rawMachines": {
+    "ironOre": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "coal": {
+     "count": 2,
+     "m": "Extracteur Mk1"
+    },
+    "copperOre": {
+     "count": 5,
+     "m": "Extracteur Mk1"
+    },
+    "crudeOil": {
+     "count": 1,
+     "m": "Extracteur de pétrole"
+    }
+   },
+   "power": 594,
+   "locked": 7,
+   "nMach": 47
+  }
+ }
+]

@@ -1,0 +1,13 @@
+/target
+/gen
+*.log
+/tools/preview/
+/tools/*.png
+
+# Sauvegardes de partie et jetons de connexion : jamais versionnes
+*.sav
+server.json
+.env
+*.pem
+*.key
+__pycache__/

@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FICSIT OPS · Planificateur d’automatisation — Satisfactory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#131519; --panel:#1a1d23; --panel2:#20242c; --line:#2a2f38; --line2:#3b414d;
+  --ink:#eae6db; --mut:#8f97a6; --dim:#5c6472;
+  --ac:#f28c1c; --ac2:#ffb054; --acd:#8f4c0a;
+  --red:#ff5f56; --cyan:#6fc4de;
+  --mono:'IBM Plex Mono',ui-monospace,monospace; --sans:'Chakra Petch',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:28px 28px;
+  color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5;
+}
+.mono{font-family:var(--mono)}
+::selection{background:var(--ac);color:#131519}
+button{font-family:inherit;cursor:pointer}
+.i{width:16px;height:16px;flex:none;display:inline-block;vertical-align:-3px}
+.i path{fill:currentColor}
+
+/* ---------- entête ---------- */
+header{
+  position:sticky;top:0;z-index:50;background:#14161aee;backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.hz{height:4px;background:repeating-linear-gradient(-45deg,var(--ac) 0 10px,#131519 10px 20px);opacity:.85}
+.hbar{display:flex;align-items:center;gap:14px;padding:10px 18px;max-width:1440px;margin:0 auto;flex-wrap:wrap}
+@media(max-width:1150px){
+  .hbar{gap:10px;padding:10px 14px}
+  .brand small{display:none}
+  .tierbox .lbl b{max-width:130px}
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:34px;height:34px;background:var(--ac);color:#131519;display:grid;place-items:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+.brand .mark svg{width:20px;height:20px}
+.brand h1{font-size:18px;letter-spacing:.14em;font-weight:700}
+.brand small{display:block;font-family:var(--mono);font-size:10px;color:var(--mut);letter-spacing:.08em}
+.tabs{display:flex;border:1px solid var(--line2);margin-left:auto}
+.tabs button{background:none;border:0;color:var(--mut);padding:9px 16px;font-size:12px;letter-spacing:.12em;font-weight:600;display:flex;gap:8px;align-items:center}
+.tabs button+button{border-left:1px solid var(--line2)}
+.tabs button.on{background:var(--ac);color:#131519}
+.tabs button:not(.on):hover{color:var(--ink);background:#ffffff08}
+.tierbox{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);padding:7px 10px;background:var(--panel);flex:none}
+.tierbox .lbl{font-family:var(--mono);font-size:9px;color:var(--mut);letter-spacing:.15em;text-align:right;line-height:1.3;flex:none}
+.tierbox .lbl b{display:block;color:var(--ac2);font-size:12px;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tierbox .tick{display:flex;gap:3px}
+.tierbox .tick button{width:22px;height:32px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-family:var(--mono);font-size:11px}
+.tierbox .tick button.on{background:var(--ac);color:#131519;border-color:var(--ac);font-weight:600}
+.tierbox .tick button:hover:not(.on){border-color:var(--line2);color:var(--ink)}
+.navar{background:none;border:1px solid var(--line2);color:var(--mut);width:30px;height:32px;display:grid;place-items:center}
+.navar:hover{color:var(--ac2);border-color:var(--ac)}
+
+main{max-width:1440px;margin:0 auto;padding:26px 22px 80px}
+.view{display:none}
+.view.on{display:block;animation:vin .25s ease}
+@keyframes vin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+h2.vt{font-size:22px;letter-spacing:.08em;display:flex;align-items:center;gap:12px}
+h2.vt::after{content:"";flex:1;height:1px;background:var(--line)}
+.vsub{color:var(--mut);font-size:13px;max-width:760px;margin:6px 0 22px}
+
+/* ---------- feuille de route ---------- */
+.trow{display:grid;grid-template-columns:120px 1fr;gap:0;border:1px solid var(--line);margin-bottom:14px;background:var(--panel);transition:.2s}
+.trow .rail{border-right:1px solid var(--line);padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;background:#181b20}
+.trow .tn{font-size:26px;font-weight:700;color:var(--dim);letter-spacing:.05em}
+.trow .tp{font-family:var(--mono);font-size:9px;color:var(--dim);letter-spacing:.1em;text-align:center}
+.trow .tbody{padding:18px 20px 20px}
+.trow h3{font-size:17px;letter-spacing:.06em;display:flex;align-items:center;gap:10px}
+.trow .desc{color:var(--mut);font-size:13.5px;max-width:820px;margin:6px 0 12px}
+.trow .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.chip{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--line2);color:var(--mut);background:#ffffff05}
+.chip b{color:var(--ac2);font-weight:500}
+.ph{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:#131519;background:var(--ac2);padding:3px 8px;font-weight:600}
+.trow.cur{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac),0 8px 30px -18px #000}
+.trow.cur .rail{background:#211d16}
+.trow.cur .tn{color:var(--ac)}
+.trow.cur h3 .here{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:#131519;background:var(--ac);padding:3px 8px;font-weight:600}
+.plans{display:flex;flex-direction:column}
+.plan{display:grid;grid-template-columns:34px 1fr 250px 130px;gap:14px;align-items:center;padding:10px 12px;border:1px solid var(--line);background:#1c1f25;margin-bottom:6px;transition:.15s}
+.plan:hover{border-color:var(--ac);background:#221b12;transform:translateX(3px)}
+.plan .ix{font-family:var(--mono);font-size:11px;color:var(--dim);border:1px solid var(--line2);height:26px;display:grid;place-items:center}
+.plan .nm b{font-size:13.5px;letter-spacing:.04em;display:block}
+.plan .why{color:var(--mut);font-size:12px}
+.plan .st{font-family:var(--mono);font-size:11px;color:var(--mut);line-height:1.6}
+.plan .st b{color:var(--ac2);font-weight:500}
+.plan .go{background:none;border:1px solid var(--ac);color:var(--ac2);font-size:11px;letter-spacing:.1em;padding:8px 12px;font-weight:600;text-align:right;display:flex;gap:6px;align-items:center;justify-content:center;white-space:nowrap}
+.plan .go:hover{background:var(--ac);color:#131519}
+.trow.dimmed .tbody > *{opacity:.75}
+
+/* ---------- solveur ---------- */
+.cfg{display:flex;gap:14px;align-items:flex-end;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);padding:16px 18px;margin-bottom:14px}
+.cfg label{display:flex;flex-direction:column;gap:5px;font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut)}
+select,input[type=number]{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:13px;padding:9px 11px;outline:none;min-width:0}
+select:focus,input:focus{border-color:var(--ac)}
+#target{min-width:280px}
+#qty{width:110px}
+.calc{background:var(--ac);color:#131519;border:0;font-weight:700;letter-spacing:.12em;font-size:12px;padding:11px 22px;display:flex;gap:8px;align-items:center}
+.calc:hover{background:var(--ac2)}
+.solbody{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+@media(max-width:980px){.solbody{grid-template-columns:minmax(0,1fr)}}
+.gpanel{min-width:0;background:var(--panel);border:1px solid var(--line)}
+.ghead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.ghead .gt{font-size:15px;font-weight:700;letter-spacing:.05em}
+.ghead .gm{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.warnb{font-family:var(--mono);font-size:10px;color:#131519;background:var(--red);padding:3px 8px;font-weight:600;display:inline-flex;gap:6px;align-items:center;margin-left:auto}
+.svgwrap{overflow:auto;max-height:640px;background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);background-size:24px 24px}
+svg text{font-family:var(--mono)}
+.gnode{opacity:0;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gedge{opacity:0;animation:fade .5s ease forwards;pointer-events:none}
+.gedge.lit{animation:none;opacity:1}
+.gedge.dimmed{animation:none;opacity:.14}
+@keyframes fade{to{opacity:1}}
+.gpanel .hint{padding:8px 16px 12px;font-family:var(--mono);font-size:10px;color:var(--dim)}
+.sums{display:flex;flex-direction:column;gap:14px}
+.sum{background:var(--panel);border:1px solid var(--line);padding:14px 16px}
+.sum h4{font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--mut);display:flex;gap:8px;align-items:center;margin-bottom:10px}
+.powbig{font-size:30px;font-weight:700;letter-spacing:.02em;line-height:1}
+.powbig small{font-size:13px;color:var(--mut);font-weight:400}
+.grow{display:flex;align-items:center;gap:9px;margin:7px 0}
+.grow .dot{width:9px;height:9px;border-radius:2px;flex:none}
+.grow .nm{font-size:12.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.grow .nm .sub{display:block;font-family:var(--mono);font-size:10px;color:var(--mut);overflow:hidden;text-overflow:ellipsis}
+.grow .rt{font-family:var(--mono);font-size:11px;color:var(--ac2);white-space:nowrap}
+.mrow{margin:8px 0}
+.mrow .t{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.mrow .t .c{font-family:var(--mono);color:var(--mut);font-size:11px}
+.mrow .b{height:5px;background:var(--panel2)}
+.mrow .b i{display:block;height:100%;background:var(--ac)}
+.note{font-family:var(--mono);font-size:10px;color:var(--dim);margin-top:8px;line-height:1.6}
+.qbtn{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);padding:8px 10px;font-size:12px;display:flex;justify-content:space-between;gap:8px;margin-bottom:5px}
+.qbtn:hover{border-color:var(--ac);color:var(--ac2)}
+.qbtn .mono{font-size:10px;color:var(--mut)}
+.subp .grow .rt{color:var(--mut)}
+
+/* ---------- recettes ---------- */
+.dbg{border:1px solid var(--line);background:var(--panel);margin-bottom:14px}
+.dbg h3{padding:10px 16px;font-size:13px;letter-spacing:.1em;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.dbg h3 .pw{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--mut);font-weight:400}
+.rrow{display:grid;grid-template-columns:230px 1fr 90px 70px;gap:14px;padding:9px 16px;border-bottom:1px solid #ffffff08;align-items:center;font-size:13px}
+.rrow:last-child{border-bottom:0}
+.rrow:hover{background:#ffffff05}
+.rrow.rt{opacity:.42}
+.rrow .out .dot{width:9px;height:9px;border-radius:2px;display:inline-block;margin-right:8px;vertical-align:-1px}
+.rrow .ins{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.rrow .ins b{color:#c9cfd9;font-weight:500}
+.rrow .oq{font-family:var(--mono);font-size:11px;color:var(--ac2)}
+.rrow .tr{font-family:var(--mono);font-size:10px;color:var(--mut)}
+.rrow .lock{color:var(--red);font-family:var(--mono);font-size:10px}
+
+footer{border-top:1px solid var(--line);padding:18px 22px;font-family:var(--mono);font-size:10px;color:var(--dim);text-align:center;line-height:1.8}
+
+#toasts{position:fixed;bottom:18px;right:18px;z-index:99;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--panel2);border:1px solid var(--ac);border-left:3px solid var(--ac);color:var(--ink);font-family:var(--mono);font-size:12px;padding:10px 14px;animation:tin .25s ease}
+@keyframes tin{from{opacity:0;transform:translateX(20px)}to{opacity:1}}
+
+#boot{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);font-family:var(--mono);color:var(--mut);font-size:12px;letter-spacing:.15em}
+#boot.gone{display:none}
+
+/* ---------- densite de l'entete (apres les regles d'origine) ---------- */
+.brand small{font-size:8px;letter-spacing:.03em}
+.tierbox .lbl b{max-width:210px}
+.tierbox .tick button{width:18px}
+.tabs button{padding:7px 10px;font-size:10.5px}
+/* ---------- partie detectee ---------- */
+#gamepanel{margin:14px 0 20px;border:1px solid var(--line2);background:var(--panel);padding:13px 16px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+#gamepanel .gp-main{flex:1;min-width:280px}
+#gamepanel h4{font-size:11px;letter-spacing:.16em;color:var(--ac2);margin-bottom:4px}
+#gamepanel .gp-sub{font-family:var(--mono);font-size:10.5px;color:var(--mut);line-height:1.55}
+#gamepanel .gp-sub b{color:var(--ink)}
+#gamepanel .gp-grid{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+#gamepanel .gp-grid b{color:var(--ac2);font-size:13px;display:block}
+#gamepanel select{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:11px;padding:6px 8px;max-width:280px}
+#gamepanel .gp-actions{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.gpbtn{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-size:10.5px;letter-spacing:.08em;padding:7px 12px;font-weight:600}
+.gpbtn:hover{border-color:var(--ac);color:var(--ac2)}
+.gpchk{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--mut)}
+.gpchk input{accent-color:var(--ac)}
+.gpwarn{color:var(--red)}
+.altrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0}
+.altrow .nm{font-size:11.5px;color:#c9cfd9;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.altrow select{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:10.5px;padding:5px 6px;max-width:150px}
+.altrow select.alt{border-color:var(--acd);color:var(--ac2)}
+.altbadge{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--ac2);border:1px solid var(--acd);padding:1px 4px;margin-left:6px}
+
+/* ---------- fenetre serveur ---------- */
+.modal{position:fixed;inset:0;z-index:150;display:none;place-items:center;background:#0b0d10d9;padding:20px}
+.modal.on{display:grid}
+.modalbox{width:min(760px,96vw);max-height:88vh;overflow:auto;background:var(--panel);border:1px solid var(--ac);box-shadow:0 24px 70px -24px #000}
+.mhead{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line);background:#191c22;position:sticky;top:0;z-index:1}
+.mhead h3{font-size:13px;letter-spacing:.14em;color:var(--ac2);flex:1}
+.mhead button{background:none;border:1px solid var(--line2);color:var(--mut);width:28px;height:28px;display:grid;place-items:center}
+.mhead button:hover{color:var(--ink);border-color:var(--ac)}
+#srvBody{padding:16px}
+.srvform{display:flex;flex-direction:column;gap:10px}
+.srvrow{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center}
+.srvrow label{font-family:var(--mono);font-size:9px;letter-spacing:.15em;color:var(--mut)}
+.srvrow input[type=text],.srvrow input[type=password],.srvrow input[type=number]{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:12.5px;padding:8px 10px;outline:none;width:100%}
+.srvrow input:focus{border-color:var(--ac)}
+.srvrow .pair{display:flex;gap:8px}
+.srvchk{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10.5px;color:var(--mut);margin:2px 0 6px}
+.srvchk input{accent-color:var(--ac)}
+.srvactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.srvbtn{background:var(--ac);color:#131519;border:0;font-weight:700;letter-spacing:.1em;font-size:11px;padding:9px 16px}
+.srvbtn:hover{background:var(--ac2)}
+.srvbtn.ghost{background:none;border:1px solid var(--line2);color:var(--mut);font-weight:500}
+.srvbtn.ghost:hover{border-color:var(--ac);color:var(--ac2)}
+.srvbtn:disabled{opacity:.45;cursor:default}
+.srvmsg{font-family:var(--mono);font-size:11px;color:var(--mut);line-height:1.7;padding:8px 0}
+.srvmsg.err{color:#ff8a83}
+.srvmsg.ok{color:var(--ac2)}
+.srvtrust{border:1px solid var(--red);background:#1d1517;padding:12px;margin-top:12px;font-family:var(--mono);font-size:11px;line-height:1.7;color:#ffb0ac}
+.srvtrust b{display:block;word-break:break-all;color:var(--ink);margin:6px 0;font-size:10.5px}
+.srvbar{display:flex;gap:8px;align-items:center;margin:4px 0 10px;flex-wrap:wrap}
+.srvbar .path{flex:1;min-width:180px;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);font-family:var(--mono);font-size:11px;padding:7px 9px}
+.srvlist{border:1px solid var(--line);max-height:38vh;overflow:auto}
+.srvitem{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:7px 11px;border-bottom:1px solid #ffffff08;font-size:12.5px;width:100%;background:none;border-left:0;border-right:0;border-top:0;color:var(--ink);text-align:left}
+.srvitem:last-child{border-bottom:0}
+.srvitem:hover{background:#ffffff06}
+.srvitem .ic{color:var(--ac2);font-family:var(--mono);margin-right:8px}
+.srvitem.dir .nm{cursor:pointer}
+.srvitem .meta{font-family:var(--mono);font-size:10px;color:var(--mut);white-space:nowrap}
+.srvitem .dl{border:1px solid var(--ac);background:none;color:var(--ac2);font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:4px 8px}
+.srvitem .dl:hover{background:var(--ac);color:#131519}
+.srvitem .dl:disabled{opacity:.5;cursor:default}
+.srvfoot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.srvfoot .note{flex:1}
+</style>
+</head>
+<body>
+
+<div id="boot">INITIALISATION DU MOTEUR…</div>
+
+<header>
+  <div class="hz"></div>
+  <div class="hbar">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg></div>
+      <div><h1>FICSIT OPS</h1><small>RÉF. CONTRAT SA-1.0 · PLANIFICATEUR D’AUTOMATISATION</small></div>
+    </div>
+    <div class="tierbox">
+      <button class="navar" id="tDown" title="Tier précédent"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg></button>
+      <div class="tick" id="ticks"></div>
+      <button class="navar" id="tUp" title="Tier suivant"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg></button>
+      <div class="lbl">NIVEAU DÉBLOQUÉ<b id="tName">—</b></div>
+    </div>
+    <nav class="tabs">
+      <button data-v="route" class="on"><svg class="i" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zm0 0v14m6-12v14" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>FEUILLE DE ROUTE</button>
+      <button data-v="solve"><svg class="i" viewBox="0 0 24 24"><path d="M5 3h6v6H5zm8 12h6v6h-6zM8 9v6h8V9" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>SCHÉMA</button>
+      <button data-v="db"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8"/></svg>RECETTES</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ============ FEUILLE DE ROUTE ============ -->
+  <section id="view-route" class="view on">
+    <h2 class="vt">Feuille de route par palier</h2>
+    <p class="vsub">Règle ton avancement avec le sélecteur de Tier : chaque tranche expose les déblocages clés, les chaînes à automatiser en priorité et leur coût machines / énergie pré-calculé. Clique sur <b>Ouvrir le schéma</b> pour résoudre la chaîne complète.</p>
+    <div id="gamepanel"></div>
+    <div id="timeline"></div>
+  </section>
+
+  <!-- ============ SCHÉMA ============ -->
+  <section id="view-solve" class="view">
+    <h2 class="vt">Schéma de production</h2>
+    <p class="vsub">Choisis un produit final et un débit cible : le solveur Rust déroule toute la chaîne (machines, ratios, sous-produits, énergie) et signale ce qui dépasse ton niveau de déblocage actuel.</p>
+    <div class="cfg">
+      <label>PRODUIT FINAL<select id="target"></select></label>
+      <label>DÉBIT CIBLE / MIN<input type="number" id="qty" value="7.5" min="0.5" step="2.5"></label>
+      <button class="calc" id="calc"><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>CALCULER LE SCHÉMA</button>
+    </div>
+    <div class="solbody">
+      <div class="gpanel">
+        <div class="ghead" id="ghead"></div>
+        <div class="svgwrap" id="svgwrap"></div>
+        <div class="hint">Survole une machine pour illuminer ses flux · défilement horizontal si nécessaire · machines à pleine charge (ajuste par sur/sous-cadence in-game)</div>
+      </div>
+      <aside class="sums" id="sums"></aside>
+    </div>
+  </section>
+
+  <!-- ============ RECETTES ============ -->
+  <section id="view-db" class="view">
+    <h2 class="vt">Base de recettes</h2>
+    <p class="vsub">Toutes les recettes issues des Docs du jeu, alternatives comprises, groupées par machine. Ce qui n'est pas débloqué dans ta partie est estompé.</p>
+    <div id="dbtable"></div>
+  </section>
+</main>
+
+<footer>
+  OUTIL FAN-MADE INDÉPENDANT INSPIRÉ DE SATISFACTORY (COFFEE STAIN STUDIOS) · RECETTES ET LIBELLÉS ISSUS DES DOCS DU JEU, ALTERNATIVES INCLUSES<br>
+  DÉBLOCAGES LUS DANS LA DERNIÈRE SAUVEGARDE · LE SUR/SOUS-CADENCE N'EST PAS MODÉLISÉ — VÉRIFIE LES DÉBITS EN JEU POUR LES CHAÎNES CRITIQUES
+</footer>
+
+<div id="srvModal" class="modal">
+  <div class="modalbox">
+    <div class="mhead"><h3>CONNEXION AU SERVEUR</h3><button id="srvClose" title="Fermer">✕</button></div>
+    <div id="srvBody"></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ============================================================
+   FICSIT OPS · frontend Tauri
+   Toutes les donnees et tous les calculs viennent du backend Rust.
+   ============================================================ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const invoke = (window.__TAURI__ && window.__TAURI__.core) ? window.__TAURI__.core.invoke : null;
+
+const state = { tier: 4, tab: 'route', current: null, lastItem: 'motor', lastRate: 7.5, booted: false,
+  game: null, choices: {}, filterUnlocked: true, saves: [] };
+let CAT = null;
+let byOut = {};
+
+const lockedNow = r => state.game && state.filterUnlocked ? !!r.locked : (!state.game && r.tier > state.tier);
+const recipesOf = item => (CAT.recipesByOut && CAT.recipesByOut[item]) || [];
+const solveArgs = (out, rate) => ({
+  out, rate, tier: state.tier, choices: state.choices,
+  filter: !!state.game && state.filterUnlocked
+});
+const pct = (a, b) => (b ? Math.round(a / b * 100) : 0);
+
+const fmt = v => {
+  const r = Math.round(v * 100) / 100;
+  return Number.isInteger(r) ? String(r) : r.toLocaleString('fr-FR', { maximumFractionDigits: 2 });
+};
+const LBL = k => (CAT.itemMap[k] || {}).label || '?';
+const COL = k => (CAT.itemMap[k] || {}).color || '#888';
+const trunc = (s, n) => (s.length <= n ? s : s.slice(0, n - 1) + '…');
+
+function toast(msg) {
+  const d = document.createElement('div');
+  d.className = 'toast';
+  d.textContent = msg;
+  $('#toasts').appendChild(d);
+  setTimeout(() => { d.style.opacity = '0'; d.style.transition = '.3s'; setTimeout(() => d.remove(), 320); }, 2400);
+}
+
+function switchTab(v) {
+  state.tab = v;
+  $$('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'view-' + v));
+  if (v === 'db') renderDB();
+  if (v === 'solve') requestAnimationFrame(scrollGraphToOutput);
+}
+
+// Le graphe se lit de la droite (produit final) vers la gauche (minerais).
+function scrollGraphToOutput() {
+  const w = $('#svgwrap');
+  if (w) w.scrollLeft = w.scrollWidth;
+}
+
+/* ---------------- feuille de route ---------------- */
+function machineWord(n) { return `${n} machine${n > 1 ? 's' : ''}`; }
+function matWord(n) { return `${n} matière${n > 1 ? 's' : ''} première${n > 1 ? 's' : ''}`; }
+
+function renderRoute() {
+  const tl = $('#timeline');
+  tl.innerHTML = CAT.tiers.map(T => {
+    const chips = CAT.recipes.filter(r => r.tier === T.n && !(state.game && r.locked))
+      .map(r => `<span class="chip">${r.label} <b>×</b></span>`).join('')
+      + CAT.raw.filter(r => r.tier === T.n)
+        .map(r => `<span class="chip">${r.label}</span>`).join('');
+    const plans = CAT.plans.filter(p => p.tier === T.n);
+    const rows = plans.map((p, i) => {
+      const s = p.summary;
+      const st = `${machineWord(s.nMach)} · <b>${fmt(s.power)} MW</b> · ${matWord(s.rawCount)}`;
+      return `<div class="plan" data-o="${p.out}" data-q="${p.qty}">
+        <div class="ix">${String.fromCharCode(65 + i)}</div>
+        <div class="nm"><b>${p.outLabel} — ${fmt(p.qty)}/min</b><span class="why">${p.why}</span></div>
+        <div class="st">${st}</div>
+        <button class="go">SCHÉMA <svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="square"/></svg></button>
+      </div>`;
+    }).join('');
+    const cur = T.n === state.tier;
+    return `<div class="trow ${cur ? 'cur' : 'dimmed'}" data-t="${T.n}" id="trow-${T.n}">
+      <div class="rail"><div class="tn">T${T.n}</div>${T.phase ? `<div class="tp">${T.phase}</div>` : `<div class="tp">—</div>`}</div>
+      <div class="tbody">
+        <h3>${T.name}${cur ? '<span class="here">▸ VOUS ÊTES ICI</span>' : ''}</h3>
+        <p class="desc">${T.desc}</p>
+        <div class="chips">${chips}</div>
+        ${plans.length ? `<div class="plans">${rows}</div>` : '<div class="note" style="margin-top:4px">Aucun plan prioritaire — palier de transition.</div>'}
+      </div>
+    </div>`;
+  }).join('');
+  tl.querySelectorAll('.plan .go').forEach(btn => btn.onclick = e => {
+    const card = e.target.closest('.plan');
+    loadTarget(card.dataset.o, parseFloat(card.dataset.q));
+  });
+}
+
+function renderTicks() {
+  $('#ticks').innerHTML = CAT.tiers.map(T => `<button>${T.n}</button>`).join('');
+  $$('#ticks button').forEach((b, i) => b.onclick = () => setTier(i));
+}
+
+function setTier(n) {
+  n = Math.max(0, Math.min(9, n));
+  state.tier = n;
+  const T = CAT.tiers[n];
+  $('#tName').textContent = `TIER ${n} — ${T.name.toUpperCase()}`;
+  $$('#ticks button').forEach((b, i) => b.classList.toggle('on', i === n));
+  renderSelect(true);
+  renderRoute();
+  const row = $('#trow-' + n);
+  if (state.booted && row && state.tab === 'route') row.scrollIntoView({ block: 'nearest' });
+  if (state.current) {
+    invoke('solve', solveArgs(state.current.out, state.current.rate)).then(g => {
+      state.current = g;
+      if (state.tab === 'solve') render(g);
+    }).catch(() => {});
+  }
+  if (state.tab === 'db') renderDB();
+}
+
+/* ---------------- solveur ---------------- */
+function loadTarget(item, q) {
+  state.lastItem = item;
+  state.lastRate = q;
+  $('#target').value = item;
+  $('#qty').value = q;
+  switchTab('solve');
+  calc();
+  toast(`Schéma chargé : ${LBL(item)} — ${fmt(q)}/min`);
+}
+
+function renderSelect(preserve) {
+  const prev = preserve ? $('#target').value : state.lastItem;
+  const groups = {};
+  Object.keys(byOut).forEach(k => {
+    if (state.game && state.filterUnlocked && !recipesOf(k).some(r => !r.locked)) return;
+    const c = (CAT.itemMap[k] || {}).cat || 'raw';
+    (groups[c] = groups[c] || []).push(k);
+  });
+  const order = ['elev', 'elec', 'part', 'ingot', 'fluid'];
+  const names = { elev: 'PIÈCES D’ASCENSEUR', elec: 'ÉLECTRONIQUE', part: 'COMPOSANTS', ingot: 'LINGOTS & MÉTAUX', fluid: 'FLUIDES & RAFFINÉS' };
+  $('#target').innerHTML = order.filter(c => groups[c]).map(c =>
+    `<optgroup label="${names[c]}">` + groups[c]
+      .sort((a, b) => LBL(a).localeCompare(LBL(b), 'fr'))
+      .map(k => {
+        const r = byOut[k];
+        const lock = r && lockedNow(r) ? (state.game ? ' — non débloqué' : ` — Tier ${r.tier}`) : '';
+        return `<option value="${k}">${LBL(k)}${lock}</option>`;
+      }).join('') + `</optgroup>`
+  ).join('');
+  $('#target').value = prev && byOut[prev] ? prev : CAT.defaultTarget;
+}
+
+async function calc() {
+  const item = $('#target').value;
+  let q = parseFloat($('#qty').value);
+  if (!q || q <= 0) q = CAT.defaultRate;
+  $('#qty').value = q;
+  state.lastItem = item;
+  state.lastRate = q;
+  try {
+    await invoke('set_choices', { choices: state.choices });
+    state.current = await invoke('solve', solveArgs(item, q));
+    render(state.current);
+  } catch (e) {
+    toast('Erreur solveur : ' + e);
+  }
+}
+
+/* ---------------- rendu du graphe ---------------- */
+const NW = 212, RW = 176, GX = 120, GY = 30, PAD = 22;
+const rawLike = n => n.raw || n.ext;
+const nodeHeight = n => rawLike(n) ? 88 : 78 + n.inputs.length * 18 + (n.byproduct ? 26 : 0);
+
+function render(g) {
+  const t = g.totals;
+  const lock = t.locked
+    ? `<span class="warnb">REQUIERT TIER ${t.locked}</span>` : '';
+  const ext = g.external.length
+    ? ` · ${g.external.length} entrée${g.external.length > 1 ? 's' : ''} externe${g.external.length > 1 ? 's' : ''}`
+    : '';
+  $('#ghead').innerHTML =
+    `<span class="gt">${LBL(g.out)} · ${fmt(g.rate)}/min</span>
+     <span class="gm">${machineWord(t.nMach)} · ${fmt(t.power)} MW · ${matWord(g.raw.length)}${ext}</span>${lock}`;
+
+  const nodes = g.nodes;
+  const byItem = Object.fromEntries(nodes.map(n => [n.item, n]));
+
+  const cols = {};
+  nodes.forEach(n => (cols[n.d] = cols[n.d] || []).push(n));
+  Object.values(cols).forEach(list => list.sort((a, b) =>
+    (rawLike(a) ? 0 : 1) - (rawLike(b) ? 0 : 1) || a.label.localeCompare(b.label, 'fr')));
+
+  let H = PAD;
+  Object.keys(cols).forEach(d => {
+    let y = PAD;
+    cols[d].forEach(n => { n.y = y; n.h = nodeHeight(n); y += n.h + GY; });
+    H = Math.max(H, y - GY);
+  });
+  H += PAD;
+
+  const maxD = g.maxDepth;
+  const COLW = NW + GX;
+  const W = PAD * 2 + maxD * COLW + NW;
+  nodes.forEach(n => {
+    n.w = rawLike(n) ? RW : NW;
+    n.x = W - PAD - n.d * COLW - n.w;
+  });
+
+  /* ----- aretes ----- */
+  const outSeen = {};
+  const inCount = {}, inIdx = {};
+  g.edges.forEach(e => { inCount[e.dst] = (inCount[e.dst] || 0) + 1; });
+  let es = '';
+  g.edges.forEach((e, idx) => {
+    const s = byItem[e.src], d = byItem[e.dst];
+    if (!s || !d) return;
+    const si = outSeen[e.src] || 0;
+    outSeen[e.src] = si + 1;
+    let ci = d.inputs.findIndex(x => x.item === e.src);
+    if (ci < 0) ci = 0;
+    const nIn = inCount[e.dst] || 1;
+    const k = inIdx[e.dst] || 0;
+    inIdx[e.dst] = k + 1;
+    const spread = nIn > 1 ? (k - (nIn - 1) / 2) * 22 : 0;
+    const x1 = s.x + s.w;
+    const y1 = s.y + 37 + si * 15;
+    const x2 = d.x;
+    const y2 = d.y + 66 + ci * 18;
+    const my = Math.round((y1 + y2) / 2 + spread);
+    const wdt = e.rate > 30 ? 3 : 2;
+    const txt = `${trunc(e.label, 18)} · ${fmt(e.rate)}`;
+    const tw = Math.max(60, Math.round(txt.length * 5.4) + 12);
+    const half = tw / 2;
+    // Place l'etiquette dans un trou libre plutot que par-dessus une machine.
+    let mx = Math.round((x1 + x2) / 2);
+    for (const f of [0.5, 0.68, 0.32, 0.84, 0.16]) {
+      const cx = Math.round(x1 + (x2 - x1) * f);
+      const hit = nodes.some(n =>
+        cx + half > n.x && cx - half < n.x + n.w &&
+        my + 9 > n.y && my - 9 < n.y + n.h);
+      if (!hit) { mx = cx; break; }
+    }
+    es += `<g class="gedge" data-e="${e.src}|${e.dst}" style="animation-delay:${d.d * 90 + 140 + idx * 30}ms">
+      <path d="M${x1} ${y1} C ${x1 - (x1 - x2) / 2} ${y1}, ${x2 + (x1 - x2) / 2} ${y2}, ${x2 - 8} ${y2}"
+            fill="none" stroke="${e.color}" stroke-width="${wdt}" marker-end="url(#m${e.color.slice(1)})" opacity=".8"/>
+      <circle cx="${x1}" cy="${y1}" r="3.2" fill="${e.color}"/>
+      <rect x="${mx - tw / 2}" y="${my - 9}" width="${tw}" height="18" fill="#131519" opacity=".82"/>
+      <text x="${mx}" y="${my + 3}" text-anchor="middle" font-size="8.5" fill="${e.color}">${txt}</text>
+    </g>`;
+  });
+
+  /* ----- noeuds ----- */
+  let ns = '';
+  nodes.forEach(n => {
+    const x = n.x, y = n.y, w = n.w, h = n.h;
+    let inner = '';
+    if (rawLike(n)) {
+      const r = CAT.rawMap[n.item];
+      const foot = r
+        ? `≈ ${Math.ceil(n.rate / r.yieldPerMin)} × ${r.machine} · ${fmt(r.yieldPerMin)}/min (nœud normal)`
+        : 'sous-produit à importer (plastique / caoutchouc)';
+      inner = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#191c21" stroke="${n.color}" stroke-width="1.4"/>
+        <text x="${x + 10}" y="${y + 19}" font-size="8.5" letter-spacing="2" fill="#8f97a6">${n.raw ? 'EXTRACTION' : 'ENTRÉE EXTERNE'}</text>
+        <circle cx="${x + 13}" cy="${y + 37}" r="4" fill="${n.color}"/>
+        <text x="${x + 24}" y="${y + 41}" font-size="10.5" fill="#eae6db">${trunc(n.label, 20)}</text>
+        <text x="${x + w - 10}" y="${y + 61}" text-anchor="end" font-size="12" fill="#ffb054">${fmt(n.rate)}/min</text>
+        <text x="${x + 10}" y="${y + 78}" font-size="8" fill="#8f97a6">${trunc(foot, 31)}</text>`;
+    } else {
+      const lock = n.locked;
+      const ins = n.inputs.map((f, j) =>
+        `<circle cx="${x + 13}" cy="${y + 66 + j * 18}" r="3.4" fill="${f.color}"/>
+         <text x="${x + 23}" y="${y + 70 + j * 18}" font-size="9.5" fill="#c9cfd9">${trunc(f.label, 22)}</text>
+         <text x="${x + w - 10}" y="${y + 70 + j * 18}" text-anchor="end" font-size="9.5" fill="#8f97a6">${fmt(f.qty)}/min</text>`).join('');
+      const bp = n.byproduct ? (() => {
+        const cy = y + 66 + n.inputs.length * 18;
+        return `<circle cx="${x + 13}" cy="${cy}" r="3.4" fill="${n.byproduct.color}" opacity=".55"/>
+          <text x="${x + 23}" y="${cy + 4}" font-size="9.5" fill="#8f97a6" opacity=".8">${trunc(n.byproduct.label, 22)}</text>
+          <text x="${x + w - 10}" y="${cy + 4}" text-anchor="end" font-size="9.5" fill="#8f97a6" opacity=".75">${fmt(n.byproduct.qty)}/min</text>`;
+      })() : '';
+      const foot = lock
+        ? `<text x="${x + w - 10}" y="${y + h - 10}" text-anchor="end" font-size="9" fill="#ff5f56">REQUIERT TIER ${n.tier}</text>`
+        : `<text x="${x + w - 10}" y="${y + h - 10}" text-anchor="end" font-size="8.5" fill="#5c6472">${fmt(n.machinePower)} MW</text>`;
+      inner = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#1d2027" stroke="${lock ? '#ff5f56' : '#3b414d'}" stroke-width="1.3" ${lock ? 'stroke-dasharray="5 4"' : ''}/>
+        <rect x="${x}" y="${y}" width="${w}" height="24" fill="#242830"/>
+        <text x="${x + 10}" y="${y + 16}" font-size="9.5" letter-spacing="1.5" fill="${lock ? '#ff5f56' : '#ffb054'}">${n.machine.toUpperCase()}</text>
+        <text x="${x + w - 10}" y="${y + 16}" text-anchor="end" font-size="10.5" font-weight="600" fill="#eae6db">×${Math.ceil(n.count)}</text>
+        <circle cx="${x + 13}" cy="${y + 39}" r="4" fill="${n.color}"/>
+        <text x="${x + 23}" y="${y + 43}" font-size="10.5" fill="#eae6db">${trunc(n.label, 22)}</text>
+        <text x="${x + w - 10}" y="${y + 43}" text-anchor="end" font-size="10.5" fill="#ffb054">${fmt(n.incoming)}/min</text>
+        ${ins}${bp}${foot}`;
+    }
+    ns += `<g class="gnode" data-n="${n.item}" style="animation-delay:${n.d * 90}ms">${inner}</g>`;
+  });
+
+  /* ----- defs marqueurs ----- */
+  const colors = [...new Set(g.edges.map(e => e.color))];
+  const defs = colors.map(c =>
+    `<marker id="m${c.slice(1)}" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+       <path d="M0 0 L7 3.5 L0 7 Z" fill="${c}"/>
+     </marker>`).join('');
+
+  $('#svgwrap').innerHTML =
+    `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>${defs}</defs>${ns}${es}</svg>`;
+  // Ouvre la vue sur le produit final (a droite), pas sur les minerais.
+  if ($('#svgwrap').clientWidth > 0) scrollGraphToOutput();
+
+  hookHover();
+  renderSums(g, t);
+}
+
+function hookHover() {
+  const edges = $$('#svgwrap [data-e]');
+  $$('#svgwrap [data-n]').forEach(node => {
+    const item = node.dataset.n;
+    node.addEventListener('mouseenter', () => {
+      edges.forEach(e => {
+        const [s, d] = e.dataset.e.split('|');
+        const on = s === item || d === item;
+        e.classList.toggle('lit', on);
+        e.classList.toggle('dimmed', !on);
+        e.querySelector('path').style.strokeWidth = on ? '3.5' : '';
+      });
+    });
+    node.addEventListener('mouseleave', () => {
+      edges.forEach(e => {
+        e.classList.remove('lit', 'dimmed');
+        e.querySelector('path').style.strokeWidth = '';
+      });
+    });
+  });
+}
+
+/* ---------------- panneau de synthese ---------------- */
+function renderSums(g, t) {
+  const gen = Math.ceil(t.power / 75);
+  const genF = Math.ceil(t.power / 250);
+  const mc = [...t.machines].sort((a, b) => b.count - a.count);
+  const mx = Math.max(...mc.map(x => x.count), 1);
+  const rw = g.raw;
+  const byp = g.byproducts;
+
+  const warn = t.locked
+    ? `<div class="sum" style="border-color:var(--red)"><h4>AVERTISSEMENT · DÉBLOCAGE</h4>
+       <div style="font-size:12.5px;color:#ffb0ac;line-height:1.6">Une partie de la chaîne exige le <b style="color:#ff8a83">Tier ${t.locked}</b> (machines surlignées en pointillé rouge).</div></div>`
+    : '';
+
+  const plans = CAT.plans.filter(p => p.tier === state.tier).slice(0, 4);
+
+  const altItems = (g.nodes || []).filter(n => !n.raw && !n.ext && recipesOf(n.item).length > 1);
+  const altBlock = altItems.length ? `<div class="sum"><h4>RECETTES UTILISÉES</h4>
+    ${altItems.map(n => {
+      const opts = recipesOf(n.item).filter(r => !state.game || !state.filterUnlocked || !r.locked);
+      if (opts.length < 2) return '';
+      const sel = opts.find(r => r.key === n.recipe) || opts[0];
+      return `<div class="altrow"><span class="nm">${n.label}</span>
+        <select data-item="${n.item}" class="${sel.alt ? 'alt' : ''}">
+          ${opts.map(r => `<option value="${r.key}" ${r.key === sel.key ? 'selected' : ''}>${r.machine}${r.alt ? ' · ALT' : ''}</option>`).join('')}
+        </select></div>`;
+    }).join('')}
+    <div class="note">Recettes alternatives débloquées dans ta partie. Le choix est conservé pendant la session.</div></div>` : '';
+
+  const extBlock = g.external.length
+    ? `<div class="sum"><h4>ENTRÉES EXTERNES</h4>
+       ${g.external.map(x => `<div class="grow"><span class="dot" style="background:${x.color}"></span><span class="nm">${x.label}</span><span class="rt">${fmt(x.rate)}/min</span></div>`).join('')}
+       <div class="note">Produit sans recette de production dans le solveur : sous-produit des raffineries plastique / caoutchouc. Prévois la raffinerie qui le fournit.</div></div>`
+    : '';
+
+  $('#sums').innerHTML = `
+    <div class="sum"><h4><svg class="i" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z" fill="currentColor"/></svg>PUISSANCE NÉCESSAIRE</h4>
+      <div class="powbig">${fmt(t.power)} <small>MW pleine charge</small></div>
+      <div class="note">≈ ${gen} × Générateur à charbon (75 MW)<br>soit ≈ ${genF} × Générateur à carburant (250 MW)</div></div>
+    <div class="sum"><h4>MACHINES · ${t.nMach} AU TOTAL</h4>
+      ${mc.map(m => `<div class="mrow"><div class="t"><span>${m.name}</span><span class="c">×${m.count}</span></div><div class="b"><i style="width:${(m.count / mx * 100).toFixed(1)}%"></i></div></div>`).join('') || '<div class="note">Aucune machine de production.</div>'}</div>
+    <div class="sum"><h4>MATIÈRES PREMIÈRES</h4>
+      ${rw.length ? rw.map(r => `<div class="grow"><span class="dot" style="background:${r.color}"></span><span class="nm">${r.label}<span class="sub">≈${r.machines} × ${r.machine}</span></span><span class="rt">${fmt(r.rate)}/min</span></div>`).join('') : '<div class="note">Aucune — chaîne entièrement recyclée.</div>'}
+      <div class="note">Capacités d’extraction estimées sur nœud « normal » (60/min ; pétrole et eau : 120/min). Adapte selon tes nœuds et le niveau de mine.</div></div>
+    ${extBlock}
+    ${altBlock}
+    <div class="sum subp"><h4>SOUS-PRODUITS</h4>
+      ${byp.length ? byp.map(x => `<div class="grow"><span class="dot" style="background:${x.color};opacity:.6"></span><span class="nm">${x.label}</span><span class="rt">${fmt(x.rate)}/min</span></div>`).join('') + '<div class="note">Chaque sous-produit doit partir dans une recette (carburant, coke…) sinon ta ligne s’embouteille.</div>' : '<div class="note">Aucun sous-produit sur cette chaîne.</div>'}</div>
+    ${warn}
+    <div class="sum"><h4>OPTIONS TIER ${state.tier}</h4>${plans.map(p => `<button class="qbtn" data-o="${p.out}" data-q="${p.qty}"><span>${p.outLabel}</span><span class="mono">${fmt(p.qty)}/min</span></button>`).join('') || '<div class="note">—</div>'}</div>`;
+
+  $('#sums').querySelectorAll('.qbtn').forEach(b =>
+    b.onclick = () => loadTarget(b.dataset.o, parseFloat(b.dataset.q)));
+  $('#sums').querySelectorAll('.altrow select').forEach(s =>
+    s.onchange = () => {
+      state.choices[s.dataset.item] = s.value;
+      invoke('set_choices', { choices: state.choices }).catch(() => {});
+      calc();
+    });
+}
+
+/* ---------------- base de recettes ---------------- */
+function renderDB() {
+  $('#dbtable').innerHTML = CAT.machines.map(m => {
+    const rows = CAT.recipes.filter(r => r.machine === m.name);
+    return `<div class="dbg"><h3>${m.name.toUpperCase()}<span class="pw">${fmt(m.power)} MW · cadence de référence 100 %</span></h3>
+    ${rows.map(r => {
+      const lock = lockedNow(r);
+      const ins = r.inputs.map(f => `<span>${fmt(f.qty)} × <b>${f.label}</b></span>`).join(' &nbsp;+&nbsp; ')
+        + (r.byproduct ? ` &nbsp;→&nbsp; sous-produit : <b>${fmt(r.byproduct.qty)}</b> ${r.byproduct.label}/min` : '');
+      const tag = lock ? ` <span class="lock">· ${state.game ? 'NON DÉBLOQUÉ' : 'TIER ' + r.tier}</span>` : '';
+      return `<div class="rrow ${lock ? 'rt' : ''}">
+        <div class="out"><span class="dot" style="background:${r.color}"></span>${r.label}${r.alt ? '<span class="altbadge">ALT</span>' : ''}${tag}</div>
+        <div class="ins">${ins} /min</div>
+        <div class="oq">${fmt(r.outQty)}/min</div>
+        <div class="tr">${r.alt ? 'ALT · ' : ''}TIER ${r.tier}</div>
+      </div>`;
+    }).join('')}</div>`;
+  }).join('') + `<div class="note" style="margin:16px 4px">Les débits d’entrée sont exprimés pour la production de sortie indiquée (ex. plaque : 30 lingots → 20 plaques /min).</div>`;
+}
+
+/* ---------------- partie detectee ---------------- */
+function renderGamePanel() {
+  const g = state.game;
+  const el = $('#gamepanel');
+  if (!el) return;
+  const saveOptions = state.saves.map(s =>
+    `<option value="${s.path}" ${g && s.path === g.savePath ? 'selected' : ''}>${s.fileName} · ${s.savedAt}</option>`).join('');
+  if (!g) {
+    el.innerHTML = `<div class="gp-main"><h4>PARTIE</h4>
+      <div class="gp-sub">Aucune sauvegarde chargée — catalogue issu des Docs du jeu, tous les déblocages supposés acquis.</div></div>
+      <div class="gp-actions">
+        ${saveOptions ? `<select id="gpSaves">${saveOptions}</select>` : ''}
+        <button class="gpbtn" id="gpRefresh">DÉTECTER UNE PARTIE</button>
+        <button class="gpbtn" id="gpServer">SERVEUR</button>
+      </div>`;
+  } else {
+    const h = Math.floor(g.playSeconds / 3600);
+    const mn = Math.floor((g.playSeconds % 3600) / 60);
+    const buildings = g.buildings.reduce((s, b) => s + b.count, 0);
+    const pure = g.nodes.filter(n => n.purity === 'Pure').length;
+    const impure = g.nodes.filter(n => n.purity === 'Impure').length;
+    const topMachines = g.buildings.filter(b => b.power > 0).slice(0, 4)
+      .map(b => `${b.count}× ${b.label}`).join(' · ');
+    const gens = g.generators.reduce((s, x) => s + x.count, 0);
+    const stocks = g.storages.reduce((s, x) => s + x.count, 0);
+    el.innerHTML = `<div class="gp-main">
+      <h4>PARTIE DÉTECTÉE · ${g.sessionName || g.saveName}</h4>
+      <div class="gp-sub"><b>${g.saveName}</b> · sauvegarde du ${g.savedAt} · ${h} h ${String(mn).padStart(2, '0')} · build ${g.buildVersion}${g.isModded ? ' · <span class="gpwarn">MODDÉ</span>' : ''}</div>
+      <div class="gp-sub">Usine : ${topMachines || 'aucune machine'}${gens ? ` · ${gens} générateur${gens > 1 ? 's' : ''}` : ''}${stocks ? ` · ${stocks} stockage${stocks > 1 ? 's' : ''}` : ''}</div>
+      <div class="gp-sub">Configuré : ${g.configuredRecipes.slice(0, 5).map(r => `${r.count}× ${r.label}`).join(' · ') || 'aucune machine configurée'}</div>
+    </div>
+    <div class="gp-grid">
+      <span><b>TIER ${g.tier}</b>palier</span>
+      <span><b>${g.purchasedSchematics.length}</b>schémas</span>
+      <span><b>${g.unlockedRecipes.length}</b>recettes</span>
+      <span><b>${g.researchTrees.length}</b>recherches</span>
+      <span><b>${buildings}</b>bâtiments</span>
+      <span><b>${pure} · ${g.nodes.length - pure - impure} · ${impure}</b>nœuds purs/normaux/impurs</span>
+      <span><b>${fmt(g.installedPower)}</b>MW installés</span>
+      <span><b>${fmt(g.estimatedConsumption)}</b>MW conso estimée</span>
+    </div>
+    <div class="gp-actions">
+      ${saveOptions ? `<select id="gpSaves">${saveOptions}</select>` : ''}
+      <div style="display:flex;gap:8px;align-items:center">
+        <label class="gpchk"><input type="checkbox" id="gpFilter" ${state.filterUnlocked ? 'checked' : ''}/> recettes débloquées seules</label>
+        <button class="gpbtn" id="gpRefresh">RAFRAÎCHIR</button>
+        <button class="gpbtn" id="gpServer">SERVEUR</button>
+      </div>
+    </div>`;
+  }
+  const refresh = $('#gpRefresh');
+  if (refresh) refresh.onclick = refreshGame;
+  const srvBtn = $('#gpServer');
+  if (srvBtn) srvBtn.onclick = openServerModal;
+  const sel = $('#gpSaves');
+  if (sel) sel.onchange = () => loadSave(sel.value);
+  const filter = $('#gpFilter');
+  if (filter) filter.onchange = () => {
+    state.filterUnlocked = filter.checked;
+    renderSelect(true);
+    renderRoute();
+    if (state.tab === 'db') renderDB();
+    calc();
+  };
+}
+
+async function refreshGame() {
+  try {
+    await invoke('refresh_save');
+    toast('Sauvegarde rechargée');
+    await boot();
+  } catch (e) {
+    toast('Erreur de sauvegarde : ' + e);
+  }
+}
+
+async function loadSave(path) {
+  try {
+    await invoke('load_save', { path });
+    toast('Partie chargée');
+    await boot();
+  } catch (e) {
+    toast('Erreur de chargement : ' + e);
+  }
+}
+
+/* ---------------- serveur (SFTP) ---------------- */
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
+  ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const SRV = { view: null, listing: null, scan: null, busy: false };
+const srvErr = e => (e && typeof e === 'object' && e.message) ? e : { code: 'io', message: String(e) };
+const fmtSize = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' Mo' : Math.max(1, Math.round(b / 1024)) + ' Ko';
+const fmtUnix = t => t ? new Date(t * 1000).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+const parentPath = p => {
+  if (!p) return '';
+  const t = p.replace(/\/+$/, '');
+  const i = t.lastIndexOf('/');
+  return i > 0 ? t.slice(0, i) : '/';
+};
+
+function openServerModal() {
+  $('#srvModal').classList.add('on');
+  SRV.listing = null;
+  SRV.scan = null;
+  $('#srvBody').innerHTML = '<div class="srvmsg">LECTURE DU JETON…</div>';
+  if (!invoke) {
+    $('#srvBody').innerHTML = '<div class="srvmsg err">MOTEUR RUST INDISPONIBLE — LANCE L’APPLICATION FICSIT OPS.</div>';
+    return;
+  }
+  invoke('server_config')
+    .then(v => { SRV.view = v; renderServerForm(); })
+    .catch(e => { SRV.view = null; renderServerForm(srvErr(e).message, false); });
+}
+function closeServerModal() { $('#srvModal').classList.remove('on'); }
+
+function renderServerForm(msg, ok) {
+  const v = SRV.view || { host: '', port: 2225, user: '', remoteDir: null, fingerprint: null, hasToken: false };
+  $('#srvBody').innerHTML = `
+    <div class="srvform">
+      <div class="srvrow"><label>HÔTE</label><input type="text" id="srvHost" value="${esc(v.host)}" placeholder="amp.exemple.org" autocomplete="off" spellcheck="false"/></div>
+      <div class="srvrow"><label>PORT</label><input type="number" id="srvPort" value="${v.port || 2225}" min="1" max="65535"/></div>
+      <div class="srvrow"><label>UTILISATEUR</label><input type="text" id="srvUser" value="${esc(v.user)}" autocomplete="off" spellcheck="false"/></div>
+      <div class="srvrow"><label>MOT DE PASSE</label><input type="password" id="srvPass" placeholder="${v.hasToken ? 'jeton enregistré — laisser vide' : 'mot de passe SFTP'}" autocomplete="off"/></div>
+      <div class="srvrow"><label>CODE 2FA</label><input type="text" id="srvOtp" inputmode="numeric" maxlength="10" placeholder="code à 6 chiffres" autocomplete="one-time-code"/></div>
+      <label class="srvchk"><input type="checkbox" id="srvRemember" checked/> Enregistrer un jeton de connexion (chiffré par Windows)</label>
+      <div class="srvactions">
+        <button class="srvbtn" id="srvGo">SE CONNECTER</button>
+        ${v.hasToken ? '<button class="srvbtn ghost" id="srvForget">OUBLIER LE JETON</button>' : ''}
+        <button class="srvbtn ghost" id="srvCancel">FERMER</button>
+      </div>
+      <div id="srvStatus">${msg ? `<div class="srvmsg ${ok === false ? 'err' : 'ok'}">${esc(msg)}</div>` : ''}</div>
+    </div>`;
+  $('#srvGo').onclick = () => srvConnect(null);
+  $('#srvCancel').onclick = closeServerModal;
+  const f = $('#srvForget');
+  if (f) f.onclick = srvForget;
+  $('#srvOtp').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); srvConnect(null); } });
+  $('#srvPass').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); srvConnect(null); } });
+  if (v.fingerprint) {
+    $('#srvStatus').insertAdjacentHTML('afterbegin',
+      `<div class="srvmsg">Clé d’hôte mémorisée : <span class="mono">${esc(v.fingerprint)}</span></div>`);
+  }
+}
+
+function setSrvStatus(text, ok) {
+  const s = $('#srvStatus');
+  if (s) s.innerHTML = `<div class="srvmsg ${ok ? 'ok' : 'err'}">${esc(text)}</div>`;
+}
+
+function showTrustCard(err) {
+  const changed = SRV.view && SRV.view.fingerprint && SRV.view.fingerprint !== err.fingerprint;
+  const zone = $('#srvStatus');
+  if (!zone) return;
+  zone.innerHTML = `<div class="srvtrust">
+    ${changed ? '⚠ L’EMPREINTE DE LA CLÉ A CHANGÉ — méfiance si le serveur n’a pas été réinstallé.' : 'PREMIÈRE CONNEXION — vérifie l’empreinte de la clé d’hôte.'}
+    <b>${esc(err.fingerprint)}</b>
+    <div class="srvactions">
+      <button class="srvbtn" id="srvTrust">FAIRE CONFIANCE</button>
+      <button class="srvbtn ghost" id="srvTrustNo">ANNULER</button>
+    </div></div>`;
+  $('#srvTrust').onclick = () => { $('#srvStatus').innerHTML = ''; srvConnect(err.fingerprint); };
+  $('#srvTrustNo').onclick = closeServerModal;
+}
+
+async function srvConnect(trust) {
+  if (SRV.busy) return;
+  const host = $('#srvHost').value.trim();
+  const port = parseInt($('#srvPort').value, 10) || 0;
+  const user = $('#srvUser').value.trim();
+  const password = $('#srvPass').value;
+  const otp = $('#srvOtp').value.trim();
+  const remember = $('#srvRemember').checked;
+  if (!host || !user) { setSrvStatus('Hôte et utilisateur requis.', false); return; }
+  if (!port) { setSrvStatus('Port invalide.', false); return; }
+  SRV.busy = true;
+  const go = $('#srvGo');
+  if (go) { go.disabled = true; go.textContent = 'CONNEXION…'; }
+  setSrvStatus('Connexion à ' + host + ':' + port + '…', true);
+  try {
+    const listing = await invoke('server_connect', {
+      host, port, user,
+      password: password || null,
+      otp: otp || null,
+      remember,
+      trust: trust || null
+    });
+    SRV.listing = listing;
+    SRV.view = {
+      host: listing.host, port: listing.port, user: listing.user,
+      remoteDir: listing.path, fingerprint: listing.fingerprint,
+      hasToken: !!listing.tokenSaved
+    };
+    toast(listing.tokenSaved ? 'Connecté — jeton de connexion enregistré' : 'Connecté au serveur');
+    renderServerListing();
+  } catch (e) {
+    const err = srvErr(e);
+    if (err.code === 'trust' && err.fingerprint) {
+      showTrustCard(err);
+    } else {
+      setSrvStatus(err.message || 'connexion impossible', false);
+      const o = $('#srvOtp');
+      if (o && (err.code === 'otp' || err.code === 'auth')) { o.value = ''; o.focus(); }
+    }
+    if (go) { go.disabled = false; go.textContent = 'SE CONNECTER'; }
+  } finally {
+    SRV.busy = false;
+  }
+}
+
+function renderServerListing() {
+  const L = SRV.listing;
+  if (!L) return;
+  const scanned = !!SRV.scan;
+  const rows = L.entries.map(e => {
+    if (e.isDir) {
+      return `<div class="srvitem dir">
+        <span><span class="ic">▸</span><span class="nm" data-dir="${esc(e.path)}">${esc(e.name)}/</span></span>
+        <span class="meta"></span><span></span></div>`;
+    }
+    const isSav = e.name.toLowerCase().endsWith('.sav');
+    return `<div class="srvitem">
+      <span><span class="ic">${isSav ? '◆' : '·'}</span>${esc(e.name)}</span>
+      <span class="meta">${fmtSize(e.size)} · ${fmtUnix(e.modified)}</span>
+      ${isSav ? `<button class="dl" data-dl="${esc(e.path)}">TÉLÉCHARGER</button>` : '<span></span>'}
+    </div>`;
+  }).join('');
+  const sav = L.entries.filter(e => !e.isDir && e.name.toLowerCase().endsWith('.sav'));
+  const scanNote = scanned
+    ? `<div class="note">Recherche des .sav : ${SRV.scan.scannedDirs} dossier(s) parcouru(s)${SRV.scan.truncated ? ' — exploration tronquée, précise le dossier' : ''}, ${sav.length} sauvegarde(s) trouvée(s).</div>`
+    : '';
+
+  $('#srvBody').innerHTML = `
+    <div class="srvmsg ok">${esc(L.user)}@${esc(L.host)}:${L.port} · <span class="mono">${esc(L.fingerprint)}</span>${L.tokenSaved ? ' · jeton enregistré' : ''}</div>
+    <div class="srvbar">
+      <button class="srvbtn ghost" id="srvUp" title="Dossier parent">↑</button>
+      <input class="path" id="srvPath" type="text" value="${esc(L.path)}" spellcheck="false"/>
+      <button class="srvbtn ghost" id="srvOpen">OUVRIR</button>
+      <button class="srvbtn" id="srvScan">CHERCHER LES .SAV</button>
+    </div>
+    <div class="srvlist">${rows || '<div class="srvmsg">Dossier vide.</div>'}</div>
+    <div class="srvfoot">
+      ${scanned ? scanNote : '<div class="note">Les .sav téléchargés vont dans <span class="mono">SaveGames\\server</span> puis sont chargés comme une partie locale.</div>'}
+      <button class="srvbtn ghost" id="srvNew">AUTRE CONNEXION</button>
+    </div>`;
+
+  $$('#srvBody [data-dir]').forEach(el => el.onclick = () => srvBrowse(el.dataset.dir));
+  $$('#srvBody [data-dl]').forEach(b => b.onclick = () => srvDownload(b.dataset.dl, b));
+  $('#srvUp').onclick = () => srvBrowse(parentPath(L.path));
+  $('#srvOpen').onclick = () => srvBrowse($('#srvPath').value.trim());
+  $('#srvPath').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); srvBrowse($('#srvPath').value.trim()); }
+  });
+  $('#srvScan').onclick = srvDiscover;
+  $('#srvNew').onclick = () => { SRV.listing = null; SRV.scan = null; renderServerForm(); };
+}
+
+async function srvBrowse(path) {
+  if (SRV.busy) return;
+  SRV.busy = true;
+  try {
+    SRV.listing = await invoke('server_list', { path: path || '' });
+    SRV.scan = null;
+    renderServerListing();
+  } catch (e) {
+    toast('Serveur : ' + srvErr(e).message);
+  } finally {
+    SRV.busy = false;
+  }
+}
+
+async function srvDiscover() {
+  if (SRV.busy) return;
+  SRV.busy = true;
+  const btn = $('#srvScan');
+  if (btn) { btn.disabled = true; btn.textContent = 'RECHERCHE…'; }
+  try {
+    const scan = await invoke('server_discover');
+    SRV.scan = scan;
+    SRV.listing = Object.assign({}, SRV.listing, { path: scan.root, entries: scan.entries });
+    renderServerListing();
+    toast(scan.entries.length
+      ? scan.entries.length + ' sauvegarde(s) trouvée(s)'
+      : 'Aucune sauvegarde .sav trouvée');
+  } catch (e) {
+    toast('Recherche : ' + srvErr(e).message);
+  } finally {
+    SRV.busy = false;
+    const b = $('#srvScan');
+    if (b) { b.disabled = false; b.textContent = 'CHERCHER LES .SAV'; }
+  }
+}
+
+async function srvDownload(path, btn) {
+  if (SRV.busy) return;
+  SRV.busy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '…'; }
+  try {
+    const d = await invoke('server_download', { path });
+    toast('Sauvegarde téléchargée : ' + d.fileName);
+    closeServerModal();
+    await loadSave(d.localPath);
+  } catch (e) {
+    toast('Téléchargement : ' + srvErr(e).message);
+    if (btn) { btn.disabled = false; btn.textContent = 'TÉLÉCHARGER'; }
+  } finally {
+    SRV.busy = false;
+  }
+}
+
+async function srvForget() {
+  if (!confirm('Supprimer le jeton et les paramètres du serveur ?')) return;
+  try {
+    await invoke('server_forget');
+    SRV.view = await invoke('server_config');
+    toast('Jeton de connexion oublié');
+    renderServerForm();
+  } catch (e) {
+    toast('Suppression : ' + srvErr(e).message);
+  }
+}
+
+$('#srvClose').onclick = closeServerModal;
+$('#srvModal').addEventListener('click', e => { if (e.target.id === 'srvModal') closeServerModal(); });
+
+/* ---------------- demarrage ---------------- */
+async function boot() {
+  try {
+    CAT = await invoke('get_catalog');
+    CAT.itemMap = Object.fromEntries(CAT.items.map(i => [i.key, i]));
+    CAT.rawMap = Object.fromEntries(CAT.raw.map(r => [r.key, r]));
+    CAT.recipesByOut = {};
+    CAT.recipes.forEach(r => (CAT.recipesByOut[r.out] = CAT.recipesByOut[r.out] || []).push(r));
+    const std = {};
+    CAT.recipes.forEach(r => { if (!std[r.out] || (std[r.out].alt && !r.alt)) std[r.out] = r; });
+    byOut = std;
+    state.game = CAT.game || null;
+    state.filterUnlocked = !!state.game;
+    try { state.saves = await invoke('list_saves'); } catch (e) { state.saves = []; }
+
+    state.tier = CAT.defaultTier;
+    state.lastItem = CAT.defaultTarget;
+    state.lastRate = CAT.defaultRate;
+
+    $('#qty').value = CAT.defaultRate;
+    renderTicks();
+    setTier(CAT.defaultTier);
+    renderSelect();
+    renderGamePanel();
+    switchTab('route');
+
+    // Pre-calcul silencieux pour que la vue schema soit deja garnie.
+    state.current = await invoke('solve', solveArgs(CAT.defaultTarget, CAT.defaultRate));
+    render(state.current);
+    switchTab('route');
+
+    $('#calc').onclick = calc;
+    $('#target').onchange = calc;
+    $('#qty').onchange = calc;
+    $('#qty').addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); calc(); }
+    });
+    $$('.tabs button').forEach(b => b.onclick = () => switchTab(b.dataset.v));
+    $('#tUp').onclick = () => setTier(state.tier + 1);
+    $('#tDown').onclick = () => setTier(state.tier - 1);
+
+    state.booted = true;
+    window.scrollTo(0, 0);
+    $('#boot').classList.add('gone');
+  } catch (e) {
+    $('#boot').textContent = 'ERREUR AU DÉMARRAGE : ' + e;
+    console.error(e);
+  }
+}
+
+if (!invoke) {
+  $('#boot').textContent = 'MOTEUR RUST INDISPONIBLE — LANCE L’APPLICATION FICSIT OPS (TAURI), PAS LE FICHIER HTML SEUL.';
+} else {
+  boot();
+}
+</script>
+</body>
+</html>
